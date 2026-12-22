@@ -40,4 +40,3 @@
 | Frontend | [UI System Design in Next JS](./Technical%20Skill/Frontend/UI%20System%20Design%20in%20Next%20JS.md) | UI System Design in Next JS | 4096 ⚠️ | `30` | 2026-12-22 |
 | Frontend System Design | [Frontend System Design](./Technical%20Skill/Frontend%20System%20Design/Frontend%20System%20Design.md) | Frontend System Design | 5625 ⚠️ | `120` | 2026-12-22 |
 | Production System Design | [Production System Design](./Technical%20Skill/Production%20System%20Design/Production%20System%20Design.md) | Production System Design | 2070 ⚠️ | `120` | 2026-12-22 |
-| Root | [TECHNICAL SKILL](./Technical%20Skill/TECHNICAL%20SKILL.md) | 🧭 Technical Skill Master Dashboard | 1337 | `120` | MISSING |
