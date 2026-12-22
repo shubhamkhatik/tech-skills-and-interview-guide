@@ -1,4 +1,4 @@
-<!-- last_audit: 2026-12-22 -->
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
 
 # 📘 PLAYBOOK — How to Use & Profit from This Repo
 
@@ -10,10 +10,10 @@
 
 ```text
 Tier 1 (Cold Full Notes)          Tier 2 (Hot Distilled Brain — This Repo)
-Raw .txt notes                    Dump 1 topic into inbox.md
-  → Beautify with AI         ──►  IDE Agent summarizes into Technical Skill/
-  → Store full version in         Target: 300–1,500 words (max 2,000)
-    Notion or local laptop        Includes: UX-best format + Dependency links
+Raw .txt notes (don't beautify)   Dump 1 topic into inbox.md
+  → Store untouched in       ──►  IDE Agent summarizes into Technical Skill/
+    Notion or local laptop        Concise (no 300w min, max 2,000w ceiling)
+                                  Includes: UX-best format + Dependency links
                                             + End-to-end lifecycle questions
 ```
 
@@ -28,11 +28,11 @@ Raw .txt notes                    Dump 1 topic into inbox.md
 | :--- | :--- | :--- |
 | **1. On-Demand Interview Prep** | *"Read `Technical Skill/Backend/` and `AI Engineering/`. Grill me for a Senior Full-Stack + AI Engineer interview — one question at a time, give blunt feedback."* | Fresh, role-specific mock interviews tailored to what *you* actually know — zero stale question bank. |
 | **2. Resume Bullet Extraction** | *"Based on `Technical Skill/AI Engineering/` and my project `<X>`, write 4 high-impact, metric-ready resume bullets."* | Stronger resumes grounded in your real engineering vocabulary. |
-| **3. LinkedIn / Tech Blog Factory** | *"Process inbox"* (auto-generates 1–3 angles for short topics, up to **10 post angles** for broad topics in chat). | Turn daily learning directly into public authority & inbound leads. |
+| **3. LinkedIn / Tech Blog Factory** | *"Post angles on `<topic>`"* (**on-demand only** — 1–3 angles for short topics, up to **10** for broad topics in chat). | Turn daily learning directly into public authority & inbound leads (zero token waste during normal ingestion). |
 | **4. System Design Reviewer** | *"I need to build `<feature>`. Using my notes on caching, queues, and RAG, critique my architecture and list failure modes."* | Personal design partner aligned with your preferred stack. |
 | **5. New Project / Job Onboarding** | *"Which topics in `Technical Skill/` apply to `<tech stack>`, and what gaps should I read up on first?"* | Faster ramp-up without starting from scratch. |
 | **6. Teaching / Mentoring / PR Reviews** | *"Draft a 5-line explanation of `<topic>` with tradeoffs using the mental model in my notes."* | Clearer technical communication with teammates & juniors. |
-| **7. 45-Day Laser Focus Revision** | Run `python scripts/audit_notes.py` when your Google Calendar reminder fires. | Prevents "write once, never read again" syndrome. |
+| **7. 30-Day Audit & TTL Revision** | Run `python scripts/audit_notes.py` when your monthly GitHub Issue or Google Calendar reminder fires (`30/120/365` TTL buckets). | Prevents "write once, never read again" syndrome without backlog guilt. |
 | **8. Visual Knowledge Graph (Free)** | Open this repo folder in **Obsidian** (Settings → Files & Links → turn **OFF** *Use `[[Wikilinks]]`*). | Instant Graph View & Backlinks over your GitHub-safe relative `.md` links with zero migration. |
 
 ---
@@ -45,7 +45,8 @@ Raw .txt notes                    Dump 1 topic into inbox.md
   - `**Extends:** [RAG & Vector Architecture](./RAG%20%26%20Vector%20Architecture.md)`
   - `**Used with:** [LLM Serving & Gateways](./LLM%20Serving%20%26%20Gateways.md)`
 - **End-to-End Lifecycle Questions:** 3–5 answer-free recall questions directly below a topic — covering SDLC (*Mental Model → Implementation → Tradeoffs → Monitoring → Debugging*) or the topic's natural end-to-end lifecycle (e.g., *Pattern Clue → Edge Cases → Complexity* for DSA).
-- **Mandatory Freshness Tag:** Every note in `Technical Skill/` must have `<!-- last_audit: YYYY-MM-DD -->` at the top.
+- **Timeless Scenarios (`<domain>/Scenarios.md`):** Keep rich evergreen scenarios/coding classics (e.g., AI memory in Inngest, DBMS traps, JS polyfills) in **one sibling `<domain>/Scenarios.md`** inside that same domain — never recreate a parallel `Interview Inspire/` tree.
+- **Mandatory Freshness + TTL Tag:** Every note in `Technical Skill/` must have `<!-- last_audit: YYYY-MM-DD | ttl: 30|120|365 -->` at the top.
 - **Enrichment Diff Mode:** Re-visiting an existing topic updates it **in-place** with `+ Added` changes instead of creating duplicates.
 
 ---

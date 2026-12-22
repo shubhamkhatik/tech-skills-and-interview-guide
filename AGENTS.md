@@ -2,7 +2,7 @@
 
 > **Notice to AI Coding Agents (Antigravity, Claude Code, Cursor, Copilot, Aider, etc.):**  
 > This repository is a **single-track Technical Skill Engineering Second Brain** (`Technical Skill/`):
-> - **2-Tier Model:** Full raw `.txt` / course notes live in Notion or local storage. This repo is strictly the **distilled, low-token summarizer** (target 300–1,500 words per file, max 2,000).
+> - **2-Tier Model:** Full raw `.txt` / course notes live in Notion or local storage. This repo is strictly the **distilled, low-token summarizer** (concise, max 2,000w ceiling — no 300w minimum).
 > - **UX-First Mixed Format:** Pick the cleanest, lowest-token format per topic (tables for comparisons/tradeoffs, bullets for mental models/steps, tiny Mermaid/code snippets for flows, callouts for gotchas).
 > - **Dependency / Relation Linking:** Connect related concepts using GitHub-safe relative `.md` links with explicit relation labels (`**Depends on:**`, `**Extends:**`, `**Used with:**`). Works in GitHub, VS Code, *and* Obsidian Graph View.
 > - **End-to-End Lifecycle Questions & Timeless Scenarios:** Add 3–5 concise, answer-free recall questions directly below each topic (SDLC or natural lifecycle). If a domain collects rich, timeless scenarios/coding classics (e.g., AI memory in Inngest, DBMS traps, JS polyfills), place them in **one sibling `<domain>/Scenarios.md`** inside that same domain — never recreate a separate parallel folder tree.
