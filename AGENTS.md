@@ -37,6 +37,9 @@ Read [`INDEX.md`](./INDEX.md) **first** (compact manifest, saves tokens!) instea
 | **`Process inbox`** | Read [`inbox.md`](./inbox.md) → check [`INDEX.md`](./INDEX.md) → execute `Technical Skill/AGENTS.md` → **distill** (mixed UX format, ≤2,000w ceiling, no 300w minimum) → add/update `<!-- last_audit: YYYY-MM-DD \| ttl: 30\|120\|365 -->` → add `Depends on / Extends / Used with` relative links + 3–5 inline lifecycle questions → **Industry Radar web search *only* if `ttl: 30`** → reset `inbox.md`. |
 | **`Audit [domain]`** | Run `python scripts/audit_notes.py --domain "<domain>" --top 3` → test recall on **at most 2–3 overdue files** (ask questions *before* revealing notes!) → run live web search *only* for `ttl: 30` volatile notes → mark outdated items `⚠️ Legacy → replaced by [X]` → update `last_audit` & regenerate `INDEX.md`. |
 | **`Post angles` / `Mock interview`** | **On-demand only** (zero default token cost during ingestion): generate 1–3 crisp post angles (up to 10 for broad topics), or grill the user role-specifically from `Technical Skill/`. |
+| **`Review evolution`** | Every 6 months (or 10+ entries), read [`EVOLUTION.md`](./EVOLUTION.md), summarize your timeline/perspective shifts, and propose 2–3 optional structural upgrades (**never auto-apply**). |
+
+> **Passive Feedback Loop:** Only when real friction appears (rapid word bloat, repeated messy dumps, token spikes, or a major perspective shift), append **1 dated line** to [`EVOLUTION.md`](./EVOLUTION.md) — never restructure unprompted.
 
 ### 3 TTL Buckets (Replaces Flat 45-Day Check)
 Every file in `Technical Skill/` **MUST** include:
