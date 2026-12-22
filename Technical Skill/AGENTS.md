@@ -74,33 +74,27 @@ Automatically detect the appropriate file and section based on topic keywords (e
 
 ---
 
-## 4. Markdown Table Construction & Strict Rules
+## 4. Formatting & Structure Rules (UX-First Mixed Format)
 
-### Fundamental Rule: High-Yield Summaries Only (Not a Detailed Textbook)
-- **Summarized Learning, Zero Bloat**: This repository is a **condensed quick-reference summary of what the user learned**, NOT an encyclopedic deep-dive, tutorial, or detailed textbook.
-- **Punchy & High-Signal**: Every table cell must be concise, crisp, and readable at a glance:
-  - **Core Concepts & Mental Model**: 1–2 punchy sentences capturing the core intuition and mechanism.
-  - **Tools & Libraries**: Curated canonical and modern production tools only.
-  - **Key Techniques**: Core architectural patterns without step-by-step tutorial paragraphs.
-  - **Tradeoffs & Failure Modes**: 1–2 high-yield `✅` pros and `❌` critical failure modes/bottlenecks.
-- **Zero Prose Clutter**: **DO NOT** add prose paragraphs, essays, study notes, or conversational explanations above or below the tables. Everything belongs strictly inside the structured table rows.
+### Fundamental Rule: Distilled Summary Only (2-Tier Model)
+- **Summarized Learning, Zero Bloat**: Full raw `.txt` / course notes live in Notion or local storage. This repo is the **concise, low-token summary** (target **300–1,500 words**, max **2,000** per file).
+- **UX-First Mixed Format (Agent Chooses Best Fit)**:
+  - **Tables** → Best for *comparisons, tradeoffs, and multi-attribute catalogs* (match existing table column headers when appending to an existing table).
+  - **Bullets** → Best for *mental models, step-by-step workflows, checklists, and gotchas*.
+  - **Tiny Mermaid / Code Blocks** → Best for *architecture flows or syntax* (keep under ~10 lines).
+  - **Relation / Dependency Links** → Use GitHub-safe relative `.md` links (never `[[wikilinks]]`):
+    `**Depends on:** [Topic](./path.md) · **Extends:** [Topic](./path.md) · **Used with:** [Topic](./path.md)`
+  - **Inline End-to-End Lifecycle Questions** → Add 3–5 concise recall questions below the topic (SDLC for systems/features, or natural lifecycle for theory/DSA).
+  - **Mandatory Freshness Tag** → Add/update `<!-- last_audit: YYYY-MM-DD -->` at the top of the file.
 
 ### 💡 Core Keynote: Plain-Language Intuition & Simple Use Cases (What, Why & When)
-- **Always Use Simple, Plain Words**: Explain technical concepts in simple, human-friendly terms without dense academic jargon, convoluted buzzwords, or pretentious phrasing.
-- **The Core Purpose of the Table Format**:
-  The table format exists so the reader can immediately understand:
-  1. **WHAT the skill is**: A simple, intuitive mental model in plain English.
-  2. **WHY we use it**: The real-world problem it solves and why naive alternatives fail.
-  3. **HOW / WHEN it is used**: Practical, everyday production use cases (e.g., *"Use WebSockets for live sports scores, use SSE for ChatGPT streaming responses, use polling for low-frequency status checks"*).
-- **Concrete & Relatable Scenarios**: Always ground techniques in realistic, easy-to-understand use cases so the concept clicks instantly.
+- **Always Use Simple, Plain Words**: Explain technical concepts in human-friendly terms without dense academic jargon.
+- Every concept should quickly answer: (1) **WHAT** it is, (2) **WHY** we use it, and (3) **WHEN** to use it in real production apps.
 
-
-### Context-Adaptive Table Schemas:
-1. **Rule of Existing Context**:
-   - If appending to an existing table in any file, **ALWAYS match that table's exact column headers**.
+### Reference Table Schemas (When Using Tables):
+1. **Rule of Existing Context**: If appending to an existing table, **ALWAYS match that table's exact column headers**.
 2. **Architecture, System Design & Protocol Comparisons**:
    `| Topic / Skill | Core Concepts & Mental Model | Tools & Libraries | Key Techniques | Tradeoffs & Failure Modes | Resources |`
-   - `Tradeoffs & Failure Modes`: Highlight `✅` pros and `❌` failure modes/cons/limitations.
 3. **Core Tech, Syntax & Language/Framework APIs**:
    `| Skill | Core Concepts | Tools & Libraries | Key Techniques | Resources |`
 4. **DevOps & Cloud Infrastructure**:
@@ -113,6 +107,7 @@ Automatically detect the appropriate file and section based on topic keywords (e
 ---
 
 ## 5. Post-Append Routine
-- Upon user approval, append or update the table cleanly.
+- Upon user approval, append or enrich the note cleanly and update `<!-- last_audit: YYYY-MM-DD -->`.
 - If input was read from `inbox.md`, reset `inbox.md` to its clean template.
-- Run `python scripts/prettify_tables.py <file>` to ensure column alignment.
+- Output **1–3 LinkedIn/Article post angles** in chat (up to **10** for broad/long topics).
+- Run `python scripts/audit_notes.py` (and `python scripts/prettify_tables.py <file>` if any tables were edited).

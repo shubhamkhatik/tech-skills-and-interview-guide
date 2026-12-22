@@ -1,6 +1,54 @@
+<!-- last_audit: 2026-12-22 | ttl: 365 -->
+
 # Data Structures & Algorithms (DSA) Patterns
 
-> 🎯 **Interview Practice:** Practice curated DSA questions and algorithm problems in [DSA Problem Bank](../../Interview%20Inspire/dsa-problem-solving/dsa.md)
+## Pattern Recognition Quick-Reference
+
+| Pattern                        | Problem Clue / Trigger                                                             | Core Mental Model                                                            | Time / Space             | 2 Canonical Examples                                      |
+| ------------------------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------- |
+| **Hash Map / Frequency**       | "Find pair / duplicate / count / group / O(1) lookup"                              | Trade extra memory for instant lookup instead of nested loops                | `O(n)` / `O(n)`          | Two Sum, Group Anagrams                                   |
+| **Prefix Sum**                 | "Subarray sum = K" or many range-sum queries (with negatives)                      | Store running total so any range sum is `prefix[r] - prefix[l-1]`            | `O(n)` / `O(n)`          | Subarray Sum Equals K, Range Sum Query                    |
+| **Two Pointers**               | Sorted array/string, "pair/triplet", palindrome, in-place dedup                    | Move `left` and `right` inward based on comparison to cut `O(n^2)` to `O(n)` | `O(n)` / `O(1)`          | 3Sum, Container With Most Water                           |
+| **Fast & Slow Pointers**       | Linked list cycle, middle node, duplicate in `1..n` array                          | Move one pointer 2x speed; they meet iff a cycle exists                      | `O(n)` / `O(1)`          | Linked List Cycle II, Middle of Linked List               |
+| **Sliding Window**             | "Longest / shortest / count contiguous subarray or substring" (positive/monotonic) | Expand `right` to grow, shrink `left` while constraint breaks                | `O(n)` / `O(1..k)`       | Longest Substring Without Repeating, Min Window Substring |
+| **Intervals / Sweep Line**     | Overlapping meetings, ranges, merging schedules                                    | Sort by start time; merge when `next.start <= prev.end`                      | `O(n log n)` / `O(n)`    | Merge Intervals, Meeting Rooms II                         |
+| **Binary Search (on Answer)**  | Sorted input OR "minimize the max / maximize the min" monotonic condition          | Halve the search space each step whenever `isValid(mid)` is monotonic        | `O(log n)` / `O(1)`      | Search in Rotated Sorted Array, Koko Eating Bananas       |
+| **Monotonic Stack / Queue**    | "Next greater / smaller element", span, sliding window max                         | Keep stack strictly increasing/decreasing; pop when order breaks             | `O(n)` / `O(n)`          | Daily Temperatures, Sliding Window Maximum                |
+| **Heap / Top K / K-Way Merge** | "Top K", "Kth largest", median stream, merge K sorted lists                        | Keep a min-heap of size `K` so root is always the boundary element           | `O(n log k)` / `O(k)`    | Top K Frequent Elements, Merge K Sorted Lists             |
+| **Backtracking**               | "All subsets / permutations / combinations / valid boards" (small `n`)             | Choose → Explore (recurse) → Undo (pop state)                                | `O(2^n)` or `O(n!)`      | Subsets, N-Queens                                         |
+| **BFS / DFS / Topo Sort**      | Shortest unweighted path (BFS), connected components (DFS), dependencies (Topo)    | Queue for level-by-level shortest path; recursion/stack for full exploration | `O(V + E)` / `O(V)`      | Number of Islands, Course Schedule                        |
+| **Union Find (DSU)**           | Dynamic connectivity, "merge groups", detect cycle in undirected graph             | Track parent pointers with path compression + union by rank                  | `O(α(n))` amortized      | Redundant Connection, Accounts Merge                      |
+| **Dynamic Programming (DP)**   | "Count ways / min cost / max profit" with overlapping subproblems & choices        | Define state (`dp[i]`), transition from smaller states, set base case        | Varies (`O(n)`–`O(n·m)`) | House Robber, Coin Change                                 |
+
+### Inline Practice / SDLC-Cycle Questions
+1. 🧠 **Mental Model:** Given a new array problem, what 3 clues immediately distinguish **Sliding Window** from **Prefix Sum + Hash Map**?
+2. ⚙️ **Implementation:** When writing **Binary Search on Answer**, how do you avoid infinite loops (`mid`, `l = mid + 1`, `r = mid`) and integer overflow?
+3. ⚖️ **Tradeoffs:** When is a **Greedy** choice safe vs. requiring **Dynamic Programming**, and what quick counterexample proves greedy fails (e.g., Coin Change)?
+4. 📊 **Complexity Check:** How do you verify your **Backtracking** or **DP** solution fits within typical constraints (`n ≤ 20` vs `n ≤ 10^5`) before coding?
+5. 🚨 **Edge-Case Debugging:** Which 4 boundary inputs break most array/pointer solutions (empty input, single element, all duplicates, negative numbers)?
+
+| Pattern | Problem Clue / Trigger | Core Mental Model | Time / Space | 2 Canonical Examples |
+| ------- | ---------------------- | ----------------- | ------------ | -------------------- |
+| **Hash Map / Frequency** | "Find pair / duplicate / count / group / O(1) lookup" | Trade extra memory for instant lookup instead of nested loops | `O(n)` / `O(n)` | Two Sum, Group Anagrams |
+| **Prefix Sum** | "Subarray sum = K" or many range-sum queries (with negatives) | Store running total so any range sum is `prefix[r] - prefix[l-1]` | `O(n)` / `O(n)` | Subarray Sum Equals K, Range Sum Query |
+| **Two Pointers** | Sorted array/string, "pair/triplet", palindrome, in-place dedup | Move `left` and `right` inward based on comparison to cut `O(n^2)` to `O(n)` | `O(n)` / `O(1)` | 3Sum, Container With Most Water |
+| **Fast & Slow Pointers** | Linked list cycle, middle node, duplicate in `1..n` array | Move one pointer 2x speed; they meet iff a cycle exists | `O(n)` / `O(1)` | Linked List Cycle II, Middle of Linked List |
+| **Sliding Window** | "Longest / shortest / count contiguous subarray or substring" (positive/monotonic) | Expand `right` to grow, shrink `left` while constraint breaks | `O(n)` / `O(1..k)` | Longest Substring Without Repeating, Min Window Substring |
+| **Intervals / Sweep Line** | Overlapping meetings, ranges, merging schedules | Sort by start time; merge when `next.start <= prev.end` | `O(n log n)` / `O(n)` | Merge Intervals, Meeting Rooms II |
+| **Binary Search (on Answer)** | Sorted input OR "minimize the max / maximize the min" monotonic condition | Halve the search space each step whenever `isValid(mid)` is monotonic | `O(log n)` / `O(1)` | Search in Rotated Sorted Array, Koko Eating Bananas |
+| **Monotonic Stack / Queue** | "Next greater / smaller element", span, sliding window max | Keep stack strictly increasing/decreasing; pop when order breaks | `O(n)` / `O(n)` | Daily Temperatures, Sliding Window Maximum |
+| **Heap / Top K / K-Way Merge** | "Top K", "Kth largest", median stream, merge K sorted lists | Keep a min-heap of size `K` so root is always the boundary element | `O(n log k)` / `O(k)` | Top K Frequent Elements, Merge K Sorted Lists |
+| **Backtracking** | "All subsets / permutations / combinations / valid boards" (small `n`) | Choose → Explore (recurse) → Undo (pop state) | `O(2^n)` or `O(n!)` | Subsets, N-Queens |
+| **BFS / DFS / Topo Sort** | Shortest unweighted path (BFS), connected components (DFS), dependencies (Topo) | Queue for level-by-level shortest path; recursion/stack for full exploration | `O(V + E)` / `O(V)` | Number of Islands, Course Schedule |
+| **Union Find (DSU)** | Dynamic connectivity, "merge groups", detect cycle in undirected graph | Track parent pointers with path compression + union by rank | `O(α(n))` amortized | Redundant Connection, Accounts Merge |
+| **Dynamic Programming (DP)** | "Count ways / min cost / max profit" with overlapping subproblems & choices | Define state (`dp[i]`), transition from smaller states, set base case | Varies (`O(n)`–`O(n·m)`) | House Robber, Coin Change |
+
+### Inline Practice / SDLC-Cycle Questions
+1. 🧠 **Mental Model:** Given a new array problem, what 3 clues immediately distinguish **Sliding Window** from **Prefix Sum + Hash Map**?
+2. ⚙️ **Implementation:** When writing **Binary Search on Answer**, how do you avoid infinite loops (`mid`, `l = mid + 1`, `r = mid`) and integer overflow?
+3. ⚖️ **Tradeoffs:** When is a **Greedy** choice safe vs. requiring **Dynamic Programming**, and what quick counterexample proves greedy fails (e.g., Coin Change)?
+4. 📊 **Complexity Check:** How do you verify your **Backtracking** or **DP** solution fits within typical constraints (`n ≤ 20` vs `n ≤ 10^5`) before coding?
+5. 🚨 **Edge-Case Debugging:** Which 4 boundary inputs break most array/pointer solutions (empty input, single element, all duplicates, negative numbers)?
 
 ---
 
