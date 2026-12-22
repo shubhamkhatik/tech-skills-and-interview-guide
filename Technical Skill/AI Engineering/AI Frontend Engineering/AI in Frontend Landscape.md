@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # AI in Frontend Landscape
+
+**Depends on:** [AI Frontend Engineering](./AI%20Frontend%20Engineering.md) · **Used with:** [LLM Serving & Gateways](../AI%20Backend%20Engineering/LLM%20Serving%20%26%20Gateways.md) · [Observability & Guardrails](../LLMsOps/Observability%20%26%20Guardrails.md)
 
 
 ### 1. Vercel AI SDK & Integration Layer
@@ -105,3 +109,12 @@
 **What's Missing:**
 
 - **PII Scrubbing.** Observability tools will log full prompts and responses by default. You need middleware to scrub passwords, session tokens, or sensitive user data *before* it hits Langfuse/Braintrust.
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** How does **token streaming (SSE / Vercel AI SDK)** change UI state compared to a standard REST JSON response?
+2. ⚙️ **Implementation:** How do you render **partial JSON / tool calls (Generative UI)** safely without crashing React on incomplete chunks?
+3. ⚖️ **Tradeoffs:** When should an AI response stream raw markdown vs structured, interactive UI components?
+4. 📊 **Observability:** How do you track **perceived latency (TTFT), stream drop rate, and user thumbs up/down** on the client?
+5. 🚨 **Debugging:** Users report frozen streams, duplicated tokens on reconnect, or **PII leaking into traces** — where do you inspect middleware & abort signals?

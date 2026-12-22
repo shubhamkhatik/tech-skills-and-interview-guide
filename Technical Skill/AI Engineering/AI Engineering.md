@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # AI Engineering Knowledge Base
+
+**Extends:** [Core AI](./Core%20AI/AI%20Engineering%20Concept.md) · [AI Backend](./AI%20Backend%20Engineering/AI%20Backend%20Engineering.md) · [AI Frontend](./AI%20Frontend%20Engineering/AI%20Frontend%20Engineering.md) · [AI System Design](./AI%20System%20Design/AI%20System%20Design.md) · [LLMsOps](./LLMsOps/LLMsOps.md) · **Used with:** [AI Scenarios](./AI%20System%20Design/Scenarios.md)
 
 > **Mental Model:** AI Engineering bridges raw foundation models and robust, scalable production systems. It spans mathematical foundations, user-facing client state, backend RAG & agent plumbing, continuous evaluation & observability, and enterprise-scale architecture.
 

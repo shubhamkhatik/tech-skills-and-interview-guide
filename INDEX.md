@@ -7,29 +7,37 @@
 
 | Domain | Note | Title | Words | TTL | Last Audit |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| AI Engineering | [Agentic AI & Orchestration](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/Agentic%20AI%20%26%20Orchestration.md) | Agentic AI & Orchestration | 1216 | `120` | MISSING |
-| AI Engineering | [AI Backend Engineering](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/AI%20Backend%20Engineering.md) | AI Backend Engineering | 286 | `120` | MISSING |
-| AI Engineering | [LLM Serving & Gateways](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/LLM%20Serving%20%26%20Gateways.md) | LLM Serving & Gateways | 895 | `120` | MISSING |
-| AI Engineering | [RAG & Vector Architecture](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/RAG%20%26%20Vector%20Architecture.md) | RAG & Vector Architecture | 1597 | `120` | MISSING |
-| AI Engineering | [AI Engineering](./Technical%20Skill/AI%20Engineering/AI%20Engineering.md) | AI Engineering Knowledge Base | 359 | `120` | MISSING |
-| AI Engineering | [AI Frontend Engineering](./Technical%20Skill/AI%20Engineering/AI%20Frontend%20Engineering/AI%20Frontend%20Engineering.md) | AI Frontend Engineering | 78 | `120` | MISSING |
-| AI Engineering | [AI in Frontend Landscape](./Technical%20Skill/AI%20Engineering/AI%20Frontend%20Engineering/AI%20in%20Frontend%20Landscape.md) | AI in Frontend Landscape | 1276 | `120` | MISSING |
-| AI Engineering | [AI System Design](./Technical%20Skill/AI%20Engineering/AI%20System%20Design/AI%20System%20Design.md) | AI System Design | 1029 | `120` | MISSING |
-| AI Engineering | [AI Engineering Concept](./Technical%20Skill/AI%20Engineering/Core%20AI/AI%20Engineering%20Concept.md) | AI Engineering Concepts | 1966 | `120` | MISSING |
-| AI Engineering | [LLM Evals & Benchmarks](./Technical%20Skill/AI%20Engineering/LLMsOps/LLM%20Evals%20%26%20Benchmarks.md) | LLM Evals & Benchmarks | 805 | `120` | MISSING |
-| AI Engineering | [LLMsOps](./Technical%20Skill/AI%20Engineering/LLMsOps/LLMsOps.md) | LLMsOps (LLM Operations & Lifecycle) | 241 | `120` | MISSING |
-| AI Engineering | [Observability & Guardrails](./Technical%20Skill/AI%20Engineering/LLMsOps/Observability%20%26%20Guardrails.md) | Observability & Guardrails | 699 | `120` | MISSING |
-| Backend | [Backend](./Technical%20Skill/Backend/Backend.md) | Backend Development | 5197 ⚠️ | `120` | MISSING |
-| Backend | [Nodejs+Express](./Technical%20Skill/Backend/Nodejs+Express.md) | Node.js + Express.js | 4061 ⚠️ | `120` | MISSING |
-| Backend System Design | [Backend System Design](./Technical%20Skill/Backend%20System%20Design/Backend%20System%20Design.md) | Backend System Design | 19 | `120` | MISSING |
-| Backend System Design | [roadmap.sh system-design](./Technical%20Skill/Backend%20System%20Design/roadmap.sh%20system-design.md) | https://roadmap.sh/system-design | 6101 ⚠️ | `120` | MISSING |
-| Backend System Design | [system-design-for-beginners](./Technical%20Skill/Backend%20System%20Design/system-design-for-beginners.md) | https://arpitbhayani.me/system-design-for-beginners | 3998 ⚠️ | `120` | MISSING |
-| DevOps for Developers | [DevOps for Developer](./Technical%20Skill/DevOps%20for%20Developers/DevOps%20for%20Developer.md) | DevOps for Developers — 01. Linux & Terminal | 8791 ⚠️ | `120` | MISSING |
+| AI Engineering | [Agentic AI & Orchestration](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/Agentic%20AI%20%26%20Orchestration.md) | Agentic AI & Orchestration | 1348 | `30` | 2026-12-22 |
+| AI Engineering | [AI Backend Engineering](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/AI%20Backend%20Engineering.md) | AI Backend Engineering | 318 | `120` | 2026-12-22 |
+| AI Engineering | [LLM Serving & Gateways](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/LLM%20Serving%20%26%20Gateways.md) | LLM Serving & Gateways | 1026 | `30` | 2026-12-22 |
+| AI Engineering | [RAG & Vector Architecture](./Technical%20Skill/AI%20Engineering/AI%20Backend%20Engineering/RAG%20%26%20Vector%20Architecture.md) | RAG & Vector Architecture | 1744 | `30` | 2026-12-22 |
+| AI Engineering | [AI Engineering](./Technical%20Skill/AI%20Engineering/AI%20Engineering.md) | AI Engineering Knowledge Base | 409 | `120` | 2026-12-22 |
+| AI Engineering | [AI Frontend Engineering](./Technical%20Skill/AI%20Engineering/AI%20Frontend%20Engineering/AI%20Frontend%20Engineering.md) | AI Frontend Engineering | 102 | `120` | 2026-12-22 |
+| AI Engineering | [AI in Frontend Landscape](./Technical%20Skill/AI%20Engineering/AI%20Frontend%20Engineering/AI%20in%20Frontend%20Landscape.md) | AI in Frontend Landscape | 1410 | `30` | 2026-12-22 |
+| AI Engineering | [AI System Design](./Technical%20Skill/AI%20Engineering/AI%20System%20Design/AI%20System%20Design.md) | AI System Design | 1166 | `120` | 2026-12-22 |
+| AI Engineering | [Scenarios](./Technical%20Skill/AI%20Engineering/AI%20System%20Design/Scenarios.md) | AI Engineering — Timeless Scenarios & System Traps | 441 | `365` | 2026-12-22 |
+| AI Engineering | [AI Engineering Concept](./Technical%20Skill/AI%20Engineering/Core%20AI/AI%20Engineering%20Concept.md) | AI Engineering Concepts | 2102 ⚠️ | `120` | 2026-12-22 |
+| AI Engineering | [LLM Evals & Benchmarks](./Technical%20Skill/AI%20Engineering/LLMsOps/LLM%20Evals%20%26%20Benchmarks.md) | LLM Evals & Benchmarks | 937 | `30` | 2026-12-22 |
+| AI Engineering | [LLMsOps](./Technical%20Skill/AI%20Engineering/LLMsOps/LLMsOps.md) | LLMsOps (LLM Operations & Lifecycle) | 276 | `120` | 2026-12-22 |
+| AI Engineering | [Observability & Guardrails](./Technical%20Skill/AI%20Engineering/LLMsOps/Observability%20%26%20Guardrails.md) | Observability & Guardrails | 832 | `30` | 2026-12-22 |
+| Backend | [Backend](./Technical%20Skill/Backend/Backend.md) | Backend Development | 5337 ⚠️ | `120` | 2026-12-22 |
+| Backend | [Nodejs+Express](./Technical%20Skill/Backend/Nodejs+Express.md) | Node.js + Express.js | 4188 ⚠️ | `120` | 2026-12-22 |
+| Backend | [Scenarios](./Technical%20Skill/Backend/Scenarios.md) | Backend & System Design — Timeless Scenarios & Traps | 380 | `365` | 2026-12-22 |
+| Backend System Design | [Backend System Design](./Technical%20Skill/Backend%20System%20Design/Backend%20System%20Design.md) | Backend System Design | 44 | `120` | 2026-12-22 |
+| Backend System Design | [roadmap.sh system-design](./Technical%20Skill/Backend%20System%20Design/roadmap.sh%20system-design.md) | https://roadmap.sh/system-design | 6232 ⚠️ | `120` | 2026-12-22 |
+| Backend System Design | [system-design-for-beginners](./Technical%20Skill/Backend%20System%20Design/system-design-for-beginners.md) | https://arpitbhayani.me/system-design-for-beginners | 4118 ⚠️ | `120` | 2026-12-22 |
+| DevOps for Developers | [01-Code-Build-CICD](./Technical%20Skill/DevOps%20for%20Developers/01-Code-Build-CICD.md) | DevOps for Developers — 01. Linux & Terminal | 3469 ⚠️ | `120` | 2026-12-22 |
+| DevOps for Developers | [02-Package-Deploy-Infra](./Technical%20Skill/DevOps%20for%20Developers/02-Package-Deploy-Infra.md) | DevOps for Developers — 04. Docker & Containerization | 4181 ⚠️ | `120` | 2026-12-22 |
+| DevOps for Developers | [03-Monitor-IaC](./Technical%20Skill/DevOps%20for%20Developers/03-Monitor-IaC.md) | DevOps for Developers — 07. Monitoring & Infrastructure as Code | 1523 | `120` | 2026-12-22 |
+| DevOps for Developers | [04-Security-Basics](./Technical%20Skill/DevOps%20for%20Developers/04-Security-Basics.md) | DevOps — 04. Security Basics (DevSecOps) | 359 | `30` | 2026-12-22 |
+| DevOps for Developers | [DevOps for Developer](./Technical%20Skill/DevOps%20for%20Developers/DevOps%20for%20Developer.md) | DevOps for Developers — SDLC Lifecycle Hub | 198 | `120` | 2026-12-22 |
+| DevOps for Developers | [Scenarios](./Technical%20Skill/DevOps%20for%20Developers/Scenarios.md) | DevOps & SRE — Timeless Scenarios & Incidents | 348 | `365` | 2026-12-22 |
 | DSA | [DSA](./Technical%20Skill/DSA/DSA.md) | Data Structures & Algorithms (DSA) Patterns | 1151 | `365` | 2026-12-22 |
-| Frontend | [Frontend](./Technical%20Skill/Frontend/Frontend.md) | Frontend Development | 2244 ⚠️ | `120` | MISSING |
-| Frontend | [Next JS](./Technical%20Skill/Frontend/Next%20JS.md) | Next JS | 2552 ⚠️ | `120` | MISSING |
-| Frontend | [React JS](./Technical%20Skill/Frontend/React%20JS.md) | React JS | 3059 ⚠️ | `120` | MISSING |
-| Frontend | [UI System Design in Next JS](./Technical%20Skill/Frontend/UI%20System%20Design%20in%20Next%20JS.md) | UI System Design in Next JS | 3962 ⚠️ | `120` | MISSING |
-| Frontend System Design | [Frontend System Design](./Technical%20Skill/Frontend%20System%20Design/Frontend%20System%20Design.md) | Frontend System Design | 5480 ⚠️ | `120` | MISSING |
-| Production System Design | [Production System Design](./Technical%20Skill/Production%20System%20Design/Production%20System%20Design.md) | Production System Design | 1934 | `120` | MISSING |
+| Frontend | [Frontend](./Technical%20Skill/Frontend/Frontend.md) | Frontend Development | 2388 ⚠️ | `120` | 2026-12-22 |
+| Frontend | [Next JS](./Technical%20Skill/Frontend/Next%20JS.md) | Next JS | 2685 ⚠️ | `30` | 2026-12-22 |
+| Frontend | [React JS](./Technical%20Skill/Frontend/React%20JS.md) | React JS | 3184 ⚠️ | `120` | 2026-12-22 |
+| Frontend | [Scenarios](./Technical%20Skill/Frontend/Scenarios.md) | Frontend — Timeless Scenarios & Classics | 420 | `365` | 2026-12-22 |
+| Frontend | [UI System Design in Next JS](./Technical%20Skill/Frontend/UI%20System%20Design%20in%20Next%20JS.md) | UI System Design in Next JS | 4096 ⚠️ | `30` | 2026-12-22 |
+| Frontend System Design | [Frontend System Design](./Technical%20Skill/Frontend%20System%20Design/Frontend%20System%20Design.md) | Frontend System Design | 5625 ⚠️ | `120` | 2026-12-22 |
+| Production System Design | [Production System Design](./Technical%20Skill/Production%20System%20Design/Production%20System%20Design.md) | Production System Design | 2070 ⚠️ | `120` | 2026-12-22 |
 | Root | [TECHNICAL SKILL](./Technical%20Skill/TECHNICAL%20SKILL.md) | 🧭 Technical Skill Master Dashboard | 1337 | `120` | MISSING |

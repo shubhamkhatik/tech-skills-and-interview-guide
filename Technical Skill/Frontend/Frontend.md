@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # Frontend Development
+
+**Extends:** [React JS](./React%20JS.md) · [Next JS](./Next%20JS.md) · **Used with:** [Frontend System Design](../Frontend%20System%20Design/Frontend%20System%20Design.md) · [Timeless Scenarios](./Scenarios.md)
 
 [React JS](./React%20JS.md) · [Next JS](./Next%20JS.md)
 
@@ -111,3 +115,12 @@
 | Tree Shaking               | Dead code elimination via static analysis — only works with ES module syntax (`import`/`export`)                                                 | Rollup (built-in), Webpack 5                                                                  | Mark packages as side-effect-free (`"sideEffects": false` in `package.json`), avoid CommonJS, avoid barrel file re-exports | [Webpack Tree Shaking](https://webpack.js.org/guides/tree-shaking)                                                           |
 | Minification & Compression | Reduce file size for transfer and parse time; separate concerns (JS vs CSS vs assets)                                                            | TerserPlugin, esbuild, cssnano, gzip / Brotli (server/CDN)                                    | JS minification via Terser/esbuild, CSS via cssnano, gzip/Brotli at CDN level, disable source maps in production           | [Terser docs](https://terser.org/)                                                                                           |
 | Developer Experience       | Fast feedback loop without full rebuild; debuggable minified code in dev                                                                         | Vite HMR, Webpack Dev Server, `source-map`, `eval-source-map`                                 | HMR setup, source map strategy (`cheap-module-source-map` for dev, `hidden-source-map` for prod), incremental builds       | [Vite guide](https://vitejs.dev/guide), [Webpack DevServer](https://webpack.js.org/configuration/dev-server)                 |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** How does the browser turn HTML, CSS, and JS into pixels (DOM → CSSOM → Render Tree → Layout → Paint → Composite)?
+2. ⚙️ **Implementation:** When should you choose **REST vs GraphQL vs SSE vs WebSockets**, and **Cookie (HttpOnly) vs Bearer JWT**?
+3. ⚖️ **Tradeoffs:** What do **Tree Shaking**, **Code Splitting**, and **Brotli/gzip** each optimize — and how do barrel files (`index.ts`) accidentally break tree shaking?
+4. 📊 **Observability:** Which Core Web Vitals (**LCP, INP, CLS**) reveal real user pain, and how do you measure them in production vs Lighthouse?
+5. 🚨 **Debugging:** A production bundle suddenly doubled in size and initial load slowed — how do you isolate the culprit module and verify the fix?

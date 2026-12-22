@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # Agentic AI & Orchestration
+
+**Depends on:** [AI Backend Engineering](./AI%20Backend%20Engineering.md) · **Used with:** [RAG & Vector Architecture](./RAG%20%26%20Vector%20Architecture.md) · [AI Scenarios](../AI%20System%20Design/Scenarios.md)
 
 > **Mental Model:** AI Agents shift LLMs from static text generators into autonomous decision-making systems. An agent loop operates on: (1) **Perception** (user goal + environment state), (2) **Reasoning** (ReAct / planning steps), (3) **Action** (Tool/API calling via structured contracts like MCP), and (4) **Observation & Reflection** (handling feedback and iterating until completion).
 
@@ -43,3 +47,12 @@
 | **Supervisor / Hierarchical Pattern**   | A central supervisor LLM breaks down high-level user tasks and orchestrates specialized worker agents (e.g. Researcher, Coder, Reviewer)                         | `LangGraph`, `CrewAI`, `AutoGen`                         | Task delegation via tool calls, worker output aggregation, dynamic worker routing based on intermediate results               | ✅ Clear separation of concerns, specialized system prompts per agent reduce context bloat ❌ Supervisor becomes a single point of failure; token costs scale linearly with the number of worker agents | [LangGraph Multi-Agent Workflows](https://langchain-ai.github.io/langgraph/tutorials/multi_agent/agent_supervisor/) |
 | **Human-in-the-Loop (HITL)**            | Pausing agent execution before high-stakes, irreversible, or costly actions (e.g. database updates, payments, sending emails) to require explicit human approval | LangGraph `interrupt()`, Webhooks, Slack bot             | Interrupt execution at sensitive node, notify human with action payload, resume with `approve` or modified parameters         | ✅ Prevents autonomous disasters; meets enterprise compliance and safety requirements ❌ Pauses asynchronous pipelines; requires stateful persistence to wait hours/days for human review               | [LangGraph Human-in-the-Loop](https://langchain-ai.github.io/langgraph/how-tos/human-in-the-loop/)                  |
 | **Execution Budgets & Loop Guardrails** | Enforcing strict limits on recursion depth, step counts, wall-clock time, and total token expenditure to prevent runaway autonomous loops                        | `max_iterations`, token budget counters, timeout signals | Hard cap on loop steps (`max_iterations = 10`), circuit breaker pattern when budget is exceeded, fallback to safe error state | ✅ Protects against infinite loops and multi-hundred-dollar API bills from hallucinating agents ❌ Premature termination of complex multi-step reasoning tasks if budget is set too tight               | [LangChain Loop Limits](https://python.langchain.com/docs/how_to/)                                                  |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** When should you use a **deterministic workflow** (step-by-step code) vs an **autonomous agent loop**?
+2. ⚙️ **Implementation:** How do you separate **short-term thread memory** from **long-term persistent memory** inside durable workflows (e.g., Inngest / LangGraph)?
+3. ⚖️ **Tradeoffs:** Where do **MCP (Model Context Protocol)** servers simplify tool sharing vs adding auth/latency risk?
+4. 📊 **Observability:** What agent metrics matter most (**step count, tool-error rate, cost per task, task completion rate**)?
+5. 🚨 **Debugging:** An agent loops endlessly calling the same failing tool and burns \$20 — which **budgets, idempotency keys, and retry caps** stop it?

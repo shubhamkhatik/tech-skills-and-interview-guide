@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # https://arpitbhayani.me/system-design-for-beginners
+
+**Depends on:** [Backend System Design](./Backend%20System%20Design.md) · **Used with:** [roadmap.sh system-design](./roadmap.sh%20system-design.md) · [Backend Scenarios](../Backend/Scenarios.md)
 
 
 ## **System Design — Database Architecture**
@@ -89,3 +93,12 @@
 | Distributed Tracing          | Follow a request across services via trace + spans to find latency/errors.                                                                                                                                                                     | OpenTelemetry, Jaeger, Zipkin, Datadog APM, AWS X-Ray     | Propagate trace headers; sample in prod; auto-instrument + custom spans.                                                                     | Missing propagation breaks traces. 100% sampling adds overhead. Add domain context where needed.                                                               | [OpenTelemetry Node.js](https://opentelemetry.io/docs/instrumentation/js)                                 |
 | Microservices vs Monolith    | Monolith is simpler; microservices provide independent scaling/deploy/failure isolation. Start modular monolith; extract when needed.                                                                                                          | Express/Next.js; Docker + Kubernetes + API Gateway        | Clear module boundaries; extract when team scales or scaling/deploy needs diverge.                                                           | Premature microservices → distributed monolith + heavy ops cost.                                                                                               | [Martin Fowler — Microservices](https://martinfowler.com/articles/microservices.html)                     |
 | 12-Factor App                | Principles for stateless, deployable, scalable services.                                                                                                                                                                                       | —                                                         | Config in env; stateless processes; logs as streams; backing services via URLs; disposability; dev/prod parity.                              | Can be heavy refactor for legacy; apply principles pragmatically.                                                                                              | [12factor.net](http://12factor.net)                                                                       |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** Why is starting with a **Modular Monolith** almost always better than premature **Microservices**?
+2. ⚙️ **Implementation:** How do **Consistent Hashing**, **Read Replicas**, and **Sharding** divide load when one DB node hits its ceiling?
+3. ⚖️ **Tradeoffs:** In **CAP / PACELC**, what concrete failure forces you to pick **Consistency vs Availability**?
+4. 📊 **Observability:** Which **12-Factor** rules (config via env, stdout logs, stateless processes) make debugging in containers painless?
+5. 🚨 **Debugging:** Users see old data immediately after updating their profile — how do you prove and fix **read-replica replication lag**?
