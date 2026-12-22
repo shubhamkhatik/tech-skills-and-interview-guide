@@ -47,33 +47,28 @@ Trigger this skill whenever the user says:
 - If no raw notes were provided:
   - Fill all standard canonical patterns under the topic.
 
-### 4. Render Table Preview
-- **Strict Rule: Tables Only, Zero Prose Clutter**: Everything goes strictly into the table row. Zero prose paragraphs outside tables.
-- **Summarized Learning Reference (Not a Detailed Textbook)**: Keep cells crisp, punchy, and readable at a glance (1–2 sentences for mental models, canonical tools only, core practical techniques, 1–2 key tradeoffs `✅`/`❌`). Never output bloated textbook explanations.
-- **💡 Plain-Language Intuition & Simple Use Cases**: Always use simple, intuitive words to explain concepts. The table exists to answer: (1) **WHAT** it is, (2) **WHY** we use it (real-world problem solved), and (3) **WHEN** to use it (relatable, concrete production use cases). Avoid academic jargon or convoluted phrasing.
-
-- **Context-Adaptive Schemas**:
-  - **Rule of Existing Context**: If target section already has a table, always match its exact columns.
-  - **System Design & Architectural Topics** (API design, protocols, caching, databases, sharding, auth): 6 columns including `Tradeoffs & Failure Modes` (`✅` pros, `❌` pitfalls).
-  - **Core Tech & Syntax Basics** (React hooks, CSS, HTML, TS syntax): 5-column focused schema (`Skill | Core Concepts | Tools & Libraries | Key Techniques | Resources`).
-  - **DevOps & Cloud**: 5 columns with `Key Commands & Techniques` and `Tradeoffs & Failure Modes`.
-- **Resource Priority**: MDN/official docs first; authoritative guides second.
-
+### 4. Render UX-First Preview (Mixed Format)
+- **Summarized Only (2-Tier Model)**: Keep notes concise and low-token (`2,000` words ceiling, no 300-word minimum). Full raw `.txt` / course transcripts stay untouched in Notion or local storage (don't waste tokens beautifying Tier 1).
+- **Check `INDEX.md` First**: Read root `INDEX.md` before scanning folders to prevent duplicates and save tokens.
+- **Choose the Best UX Format**:
+  - **Tables** for comparisons, tradeoffs, and multi-attribute references (match existing table headers when appending).
+  - **Bullets** for mental models, workflows, checklists, and failure modes.
+  - **Tiny Mermaid / Code Blocks** for architecture flows or syntax.
+- **💡 Plain-Language Intuition**: Answer (1) **WHAT** it is, (2) **WHY** we use it, and (3) **WHEN** to use it in real production apps.
+- **Dependency / Relation Links**: Add GitHub-safe relative `.md` links only when meaningful (never `[[wikilinks]]`):
+  `**Depends on:** [Topic](./path.md) · **Extends:** [Topic](./path.md) · **Used with:** [Topic](./path.md)`
+- **Mandatory Freshness + TTL Tag**: Include/update `<!-- last_audit: YYYY-MM-DD | ttl: 30|120|365 -->` at the top (`30` = volatile AI/frameworks/security, `120` = standard, `365` = evergreen DSA/CS).
+- **Industry Radar (Gated)**: Run a quick live web search for new standards/deprecations **only** for `ttl: 30` volatile topics — never waste tokens searching evergreen fundamentals.
 
 ### 5. Append & Reset Dropzone
-- Upon user confirmation, append rows into the target table before section breaks (`---` or next `##`).
-- If the content was processed from `inbox.md`, clear the processed technical notes from `inbox.md`.
+- Upon user confirmation, append or enrich in-place cleanly (mark superseded tools `⚠️ Legacy → replaced by [X]` instead of deleting).
+- If processed from `inbox.md`, reset `inbox.md` to its clean starter template.
 
-### 6. Format Table
-- Run `python scripts/prettify_tables.py <target_file>` to ensure vertical column pipe alignment.
+### 6. Audit & Format
+- Run `python scripts/audit_notes.py --write-index` to refresh `INDEX.md` and check TTL/word count/broken links.
+- Run `python scripts/prettify_tables.py <target_file>` if any markdown table was edited.
 
-### 7. 🔄 2-Way Cross-Linking Bridge (Interview Inspire)
-- For every documented or enriched concept (e.g. *WebSockets*, *Redis*, *RAG*):
-  - Check whether relevant interview questions exist in the corresponding file in `Interview Inspire/`.
-  - Proactively suggest a ready-to-copy snippet of **5 high-yield interview questions** formatted for `Interview Inspire/` covering:
-    1. 🧠 **Core Concept**: Mental model & fundamental mechanics.
-    2. ⚙️ **Implementation**: Low-level protocol, handshake, or internals.
-    3. ⚖️ **Tradeoffs & Failure Modes**: Bottlenecks, edge cases, failure states.
-    4. 📊 **Observability**: Latency, metrics, logs, tracing.
-    5. 🚨 **Production Debugging**: Incident scenarios, memory/socket leaks.
+### 7. Inline End-to-End Lifecycle Questions (Post Angles On-Demand)
+- Add **3–5 concise, answer-free recall questions** directly below the topic (SDLC: *Mental Model → Implementation → Tradeoffs → Monitoring → Debugging*, or the topic's natural end-to-end lifecycle for theory/DSA).
+- **Post Angles (On-Demand Only):** Only generate LinkedIn/Article post angles (1–3 short, up to 10 broad) when the user explicitly asks to post — saves tokens on normal ingestion.
 

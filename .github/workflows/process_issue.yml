@@ -1,8 +1,8 @@
-name: Auto-Sort Interview Questions
+name: Auto-Sort Interview Questions (Paused)
 
+# NOTE: Interview Inspire/ is retired in favor of inline SDLC questions inside Technical Skill/.
+# Automatic issue trigger is paused; workflow_dispatch remains available for manual use only.
 on:
-  issues:
-    types: [opened, reopened]
   workflow_dispatch:
 
 jobs:
