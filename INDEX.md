@@ -25,7 +25,7 @@
 | Backend System Design | [roadmap.sh system-design](./Technical%20Skill/Backend%20System%20Design/roadmap.sh%20system-design.md) | https://roadmap.sh/system-design | 6101 ⚠️ | `120` | MISSING |
 | Backend System Design | [system-design-for-beginners](./Technical%20Skill/Backend%20System%20Design/system-design-for-beginners.md) | https://arpitbhayani.me/system-design-for-beginners | 3998 ⚠️ | `120` | MISSING |
 | DevOps for Developers | [DevOps for Developer](./Technical%20Skill/DevOps%20for%20Developers/DevOps%20for%20Developer.md) | DevOps for Developers — 01. Linux & Terminal | 8791 ⚠️ | `120` | MISSING |
-| DSA | [DSA](./Technical%20Skill/DSA/DSA.md) | Data Structures & Algorithms (DSA) Patterns | 1728 | `365` | 2026-12-22 |
+| DSA | [DSA](./Technical%20Skill/DSA/DSA.md) | Data Structures & Algorithms (DSA) Patterns | 1151 | `365` | 2026-12-22 |
 | Frontend | [Frontend](./Technical%20Skill/Frontend/Frontend.md) | Frontend Development | 2244 ⚠️ | `120` | MISSING |
 | Frontend | [Next JS](./Technical%20Skill/Frontend/Next%20JS.md) | Next JS | 2552 ⚠️ | `120` | MISSING |
 | Frontend | [React JS](./Technical%20Skill/Frontend/React%20JS.md) | React JS | 3059 ⚠️ | `120` | MISSING |

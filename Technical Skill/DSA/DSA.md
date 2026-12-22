@@ -2,46 +2,29 @@
 
 # Data Structures & Algorithms (DSA) Patterns
 
+> **Core Thinking Loop (every problem):** `brute force → find waste → pick a structure → prove the invariant`  
+> **Rule:** Solve & submit code on LeetCode / NeetCode 150. Keep this file strictly for **30-second pattern spotting** + **3 end-to-end anchor problems per pattern**.
+
 ## Pattern Recognition Quick-Reference
 
-| Pattern                        | Problem Clue / Trigger                                                             | Core Mental Model                                                            | Time / Space             | 2 Canonical Examples                                      |
-| ------------------------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------- |
-| **Hash Map / Frequency**       | "Find pair / duplicate / count / group / O(1) lookup"                              | Trade extra memory for instant lookup instead of nested loops                | `O(n)` / `O(n)`          | Two Sum, Group Anagrams                                   |
-| **Prefix Sum**                 | "Subarray sum = K" or many range-sum queries (with negatives)                      | Store running total so any range sum is `prefix[r] - prefix[l-1]`            | `O(n)` / `O(n)`          | Subarray Sum Equals K, Range Sum Query                    |
-| **Two Pointers**               | Sorted array/string, "pair/triplet", palindrome, in-place dedup                    | Move `left` and `right` inward based on comparison to cut `O(n^2)` to `O(n)` | `O(n)` / `O(1)`          | 3Sum, Container With Most Water                           |
-| **Fast & Slow Pointers**       | Linked list cycle, middle node, duplicate in `1..n` array                          | Move one pointer 2x speed; they meet iff a cycle exists                      | `O(n)` / `O(1)`          | Linked List Cycle II, Middle of Linked List               |
-| **Sliding Window**             | "Longest / shortest / count contiguous subarray or substring" (positive/monotonic) | Expand `right` to grow, shrink `left` while constraint breaks                | `O(n)` / `O(1..k)`       | Longest Substring Without Repeating, Min Window Substring |
-| **Intervals / Sweep Line**     | Overlapping meetings, ranges, merging schedules                                    | Sort by start time; merge when `next.start <= prev.end`                      | `O(n log n)` / `O(n)`    | Merge Intervals, Meeting Rooms II                         |
-| **Binary Search (on Answer)**  | Sorted input OR "minimize the max / maximize the min" monotonic condition          | Halve the search space each step whenever `isValid(mid)` is monotonic        | `O(log n)` / `O(1)`      | Search in Rotated Sorted Array, Koko Eating Bananas       |
-| **Monotonic Stack / Queue**    | "Next greater / smaller element", span, sliding window max                         | Keep stack strictly increasing/decreasing; pop when order breaks             | `O(n)` / `O(n)`          | Daily Temperatures, Sliding Window Maximum                |
-| **Heap / Top K / K-Way Merge** | "Top K", "Kth largest", median stream, merge K sorted lists                        | Keep a min-heap of size `K` so root is always the boundary element           | `O(n log k)` / `O(k)`    | Top K Frequent Elements, Merge K Sorted Lists             |
-| **Backtracking**               | "All subsets / permutations / combinations / valid boards" (small `n`)             | Choose → Explore (recurse) → Undo (pop state)                                | `O(2^n)` or `O(n!)`      | Subsets, N-Queens                                         |
-| **BFS / DFS / Topo Sort**      | Shortest unweighted path (BFS), connected components (DFS), dependencies (Topo)    | Queue for level-by-level shortest path; recursion/stack for full exploration | `O(V + E)` / `O(V)`      | Number of Islands, Course Schedule                        |
-| **Union Find (DSU)**           | Dynamic connectivity, "merge groups", detect cycle in undirected graph             | Track parent pointers with path compression + union by rank                  | `O(α(n))` amortized      | Redundant Connection, Accounts Merge                      |
-| **Dynamic Programming (DP)**   | "Count ways / min cost / max profit" with overlapping subproblems & choices        | Define state (`dp[i]`), transition from smaller states, set base case        | Varies (`O(n)`–`O(n·m)`) | House Robber, Coin Change                                 |
-
-### Inline Practice / SDLC-Cycle Questions
-1. 🧠 **Mental Model:** Given a new array problem, what 3 clues immediately distinguish **Sliding Window** from **Prefix Sum + Hash Map**?
-2. ⚙️ **Implementation:** When writing **Binary Search on Answer**, how do you avoid infinite loops (`mid`, `l = mid + 1`, `r = mid`) and integer overflow?
-3. ⚖️ **Tradeoffs:** When is a **Greedy** choice safe vs. requiring **Dynamic Programming**, and what quick counterexample proves greedy fails (e.g., Coin Change)?
-4. 📊 **Complexity Check:** How do you verify your **Backtracking** or **DP** solution fits within typical constraints (`n ≤ 20` vs `n ≤ 10^5`) before coding?
-5. 🚨 **Edge-Case Debugging:** Which 4 boundary inputs break most array/pointer solutions (empty input, single element, all duplicates, negative numbers)?
-
-| Pattern | Problem Clue / Trigger | Core Mental Model | Time / Space | 2 Canonical Examples |
-| ------- | ---------------------- | ----------------- | ------------ | -------------------- |
-| **Hash Map / Frequency** | "Find pair / duplicate / count / group / O(1) lookup" | Trade extra memory for instant lookup instead of nested loops | `O(n)` / `O(n)` | Two Sum, Group Anagrams |
-| **Prefix Sum** | "Subarray sum = K" or many range-sum queries (with negatives) | Store running total so any range sum is `prefix[r] - prefix[l-1]` | `O(n)` / `O(n)` | Subarray Sum Equals K, Range Sum Query |
-| **Two Pointers** | Sorted array/string, "pair/triplet", palindrome, in-place dedup | Move `left` and `right` inward based on comparison to cut `O(n^2)` to `O(n)` | `O(n)` / `O(1)` | 3Sum, Container With Most Water |
-| **Fast & Slow Pointers** | Linked list cycle, middle node, duplicate in `1..n` array | Move one pointer 2x speed; they meet iff a cycle exists | `O(n)` / `O(1)` | Linked List Cycle II, Middle of Linked List |
-| **Sliding Window** | "Longest / shortest / count contiguous subarray or substring" (positive/monotonic) | Expand `right` to grow, shrink `left` while constraint breaks | `O(n)` / `O(1..k)` | Longest Substring Without Repeating, Min Window Substring |
-| **Intervals / Sweep Line** | Overlapping meetings, ranges, merging schedules | Sort by start time; merge when `next.start <= prev.end` | `O(n log n)` / `O(n)` | Merge Intervals, Meeting Rooms II |
-| **Binary Search (on Answer)** | Sorted input OR "minimize the max / maximize the min" monotonic condition | Halve the search space each step whenever `isValid(mid)` is monotonic | `O(log n)` / `O(1)` | Search in Rotated Sorted Array, Koko Eating Bananas |
-| **Monotonic Stack / Queue** | "Next greater / smaller element", span, sliding window max | Keep stack strictly increasing/decreasing; pop when order breaks | `O(n)` / `O(n)` | Daily Temperatures, Sliding Window Maximum |
-| **Heap / Top K / K-Way Merge** | "Top K", "Kth largest", median stream, merge K sorted lists | Keep a min-heap of size `K` so root is always the boundary element | `O(n log k)` / `O(k)` | Top K Frequent Elements, Merge K Sorted Lists |
-| **Backtracking** | "All subsets / permutations / combinations / valid boards" (small `n`) | Choose → Explore (recurse) → Undo (pop state) | `O(2^n)` or `O(n!)` | Subsets, N-Queens |
-| **BFS / DFS / Topo Sort** | Shortest unweighted path (BFS), connected components (DFS), dependencies (Topo) | Queue for level-by-level shortest path; recursion/stack for full exploration | `O(V + E)` / `O(V)` | Number of Islands, Course Schedule |
-| **Union Find (DSU)** | Dynamic connectivity, "merge groups", detect cycle in undirected graph | Track parent pointers with path compression + union by rank | `O(α(n))` amortized | Redundant Connection, Accounts Merge |
-| **Dynamic Programming (DP)** | "Count ways / min cost / max profit" with overlapping subproblems & choices | Define state (`dp[i]`), transition from smaller states, set base case | Varies (`O(n)`–`O(n·m)`) | House Robber, Coin Change |
+| Pattern                        | Problem Clue / Trigger                                                             | Core Invariant / Mental Model                                                       | Time / Space             | 3 End-to-End Anchor Problems                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| **Hash Map / Frequency**       | "Find pair / duplicate / count / group / O(1) lookup"                              | Trade extra memory for instant lookup instead of nested loops                       | `O(n)` / `O(n)`          | Two Sum, Group Anagrams, First Non-Repeating Char                                              |
+| **Prefix Sum**                 | "Subarray sum = K" or many range-sum queries (with negatives)                      | Store running total so any range sum is `prefix[r] - prefix[l-1]`                   | `O(n)` / `O(n)`          | Subarray Sum Equals K, Subarray Sum = 0, Product Except Self                                   |
+| **Two Pointers**               | Sorted array/string, "pair/triplet", palindrome, in-place dedup                    | Move `left` and `right` inward using monotonic comparison to drop `O(n^2)` → `O(n)` | `O(n)` / `O(1)`          | 3Sum, Container With Most Water, Trapping Rain Water                                           |
+| **Fast & Slow Pointers**       | Linked list cycle, middle node, duplicate in `1..n` array                          | Move one pointer 2x speed; they meet iff a cycle exists                             | `O(n)` / `O(1)`          | Linked List Cycle II, Middle of Linked List, Remove Nth From End                               |
+| **Sliding Window**             | "Longest / shortest / count contiguous subarray or substring" (positive/monotonic) | Expand `right` to grow, shrink `left` while constraint breaks                       | `O(n)` / `O(1..k)`       | Longest Substring Without Repeating, Min Size Subarray Sum, Longest Repeating Char Replacement |
+| **Intervals / Sweep Line**     | Overlapping meetings, ranges, merging schedules                                    | Sort by start time; merge when `next.start <= prev.end`                             | `O(n log n)` / `O(n)`    | Merge Intervals, Meeting Rooms II, Insert Interval                                             |
+| **Binary Search (on Answer)**  | Sorted input OR "minimize the max / maximize the min" monotonic condition          | Halve search space whenever `isValid(mid)` flips once (`false → true`)              | `O(log n)` / `O(1)`      | Binary Search (Iter/Rec), Search in Rotated Sorted Array, Koko Eating Bananas                  |
+| **Monotonic Stack / Queue**    | "Next greater / smaller element", span, sliding window max                         | Keep stack strictly ordered; pop elements whose boundary is now resolved            | `O(n)` / `O(n)`          | Daily Temperatures, Sliding Window Maximum, Largest Rectangle in Histogram                     |
+| **Linked List & Design**       | Pointer rewiring, O(1) cache eviction, combined DS constraints                     | Pair Hash Map (`O(1)` lookup) + Doubly Linked List (`O(1)` reorder/evict)           | `O(1)` per op            | Reverse Linked List, Merge Two Sorted Lists, LRU Cache                                         |
+| **Heap / Top K / K-Way Merge** | "Top K", "Kth largest", median stream, merge K sorted lists                        | Keep a min-heap of size `K` so root is always the boundary element                  | `O(n log k)` / `O(k)`    | Kth Largest Element, Top K Frequent Elements, Merge K Sorted Lists                             |
+| **Trees / BST / LCA**          | Hierarchy, subtree property, sorted tree invariant, common ancestor                | Solve recursively via subtree return value; pass `(min, max)` bounds for BST        | `O(n)` / `O(h)`          | Diameter of Binary Tree, Validate BST, LCA + Serialize/Deserialize                             |
+| **Trie (Prefix Tree)**         | Fast word prefix lookup, autocomplete, dictionary matching                         | Store characters along root-to-node edges; mark word ends                           | `O(L)` per op            | Implement Trie, Word Search II, Longest Common Prefix                                          |
+| **Backtracking**               | "All subsets / permutations / combinations / valid boards" (small `n`)             | Choose → Explore (recurse) → Undo (restore state)                                   | `O(2^n)` or `O(n!)`      | Subsets, Permutations, N-Queens                                                                |
+| **BFS / DFS / Topo Sort**      | Shortest unweighted path (BFS), components (DFS), dependencies (Topo)              | Queue for level-by-level shortest path; stack/in-degree for order & cycles          | `O(V + E)` / `O(V)`      | Number of Islands, Course Schedule (Kahn's), Word Ladder                                       |
+| **Union Find (DSU)**           | Dynamic connectivity, "merge groups", cycle in undirected graph                    | Track parent pointers with path compression + union by rank                         | `O(α(n))` amortized      | Connected Components, Redundant Connection, Accounts Merge                                     |
+| **Dynamic Programming (DP)**   | "Count ways / min cost / max profit" with overlapping subproblems & choices        | Define state (`dp[i]`), transition from smaller states, set base case               | Varies (`O(n)`–`O(n·m)`) | House Robber I/II, Coin Change, LCS / Edit Distance                                            |
 
 ### Inline Practice / SDLC-Cycle Questions
 1. 🧠 **Mental Model:** Given a new array problem, what 3 clues immediately distinguish **Sliding Window** from **Prefix Sum + Hash Map**?
@@ -52,216 +35,26 @@
 
 ---
 
-Phase 1: Primitives & State (The Building Blocks)
-Time & Space Complexity (Big-O) [Core Concept]
+## DSA Taxonomy (Linear → Non-Linear → Algorithms → Patterns)
 
-Array [Data Structure - Linear]
+| Category                       | Topics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Core Foundations**           | Time & Space Complexity (`Big-O`), Recursion basics (base case, recursive case, call stack)                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Linear Data Structures**     | Array, Strings, Linked List, Stack, Queue, Deque (Double-Ended Queue), Hash Table / Hash Map                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Non-Linear Data Structures** | Trees (Binary Trees: height, depth, diameter), Binary Search Tree (BST), Heaps / Priority Queue, Tries, Segment Tree / Fenwick Tree (BIT), Union Find (Disjoint Set), Graphs (Adjacency List / Matrix)                                                                                                                                                                                                                                                                                                      |
+| **Algorithms**                 | **Search & Sort:** Linear Search, Binary Search, Modified Binary Search, Basic Sorting (Bubble, Selection, Insertion), Merge Sort / Quick Sort, Cyclic Sort · **Math & Bits:** Math & Number Theory (GCD, Primes, Modulo), Bit Manipulation · **Trees & Graphs:** Tree Traversals (Pre/In/Post/Level-order), Lowest Common Ancestor (LCA), Graph Traversals (BFS/DFS), Topological Sort, Shortest Path (Dijkstra / Bellman-Ford / Floyd-Warshall), MST (Kruskal's / Prim's) · **Strings:** KMP / Rabin-Karp |
+| **Patterns**                   | Two Pointers, Fast & Slow Pointers, Sliding Window, Prefix Sum (1D & 2D), Intervals, Sweep Line (Line Sweep), Matrix Traversal (indexing, 2D prefix sum, DFS/BFS on grids), Monotonic Stack / Queue, Divide & Conquer, Greedy, Backtracking, Top K Elements (Heap), K-Way Merge, Dynamic Programming (Recursion → Memoization → Tabulation → Space Optimization), Design Data Structures (LRU/LFU Cache, Rate Limiter)                                                                                      |
 
-Strings [Data Structure - Linear]
+---
 
-Hash Table / Hash Map [Data Structure - Linear]
+## Learning Order (Phases 1–7)
 
-Math & Number Theory (GCD, Primes, Modulo) [Algorithm]
-
-Bit Manipulation [Algorithm]
-
-Prefix Sum [Pattern]
-
-Linear Search [Algorithm]
-
-Basic Sorting (Bubble, Selection, Insertion) [Algorithm]
-
-Phase 2: Iterative Linear Patterns
-Two Pointers [Pattern]
-
-Fast & Slow Pointers [Pattern]
-
-Sliding Window [Pattern]
-
-Intervals [Pattern]
-
-Sweep Line (Line Sweep) [Pattern]
-
-Cyclic Sort [Algorithm / Pattern]
-
-Phase 3: The Divide (Recursion & Search)
-Recursion [Pattern]
-
-Binary Search [Algorithm]
-
-Modified Binary Search [Algorithm]
-
-Divide & Conquer [Pattern]
-
-Merge Sort / Quick Sort [Algorithm]
-
-Phase 4: State Tracking (Linear Data Structures)
-Linked List [Data Structure - Linear]
-
-Stack [Data Structure - Linear]
-
-Queue [Data Structure - Linear]
-
-Deque [Data Structure - Linear]
-
-Monotonic Stack/Queue [Pattern]
-
-Design Data Structures (LRU/LFU Cache, Rate Limiter) [Pattern / Architecture]
-
-Phase 5: Hierarchical Structures (Trees & Priority)
-Trees [Data Structure - Non-Linear]
-
-Tree Traversals [Algorithm]
-
-Lowest Common Ancestor (LCA) [Algorithm]
-
-Binary Search Tree (BST) [Data Structure - Non-Linear]
-
-Heaps / Priority Queue [Data Structure - Non-Linear]
-
-Top K Elements [Pattern]
-
-K-way Merge [Pattern]
-
-Tries [Data Structure - Non-Linear]
-
-Segment Tree / Fenwick Tree (BIT) [Data Structure - Non-Linear]
-
-Phase 6: State Space Exploration (Graphs & Backtracking)
-Backtracking [Pattern]
-
-Graphs [Data Structure - Non-Linear]
-
-Matrix Traversal [Pattern]
-
-Graph Traversals [Algorithm]
-
-Topological Sort [Algorithm]
-
-Union Find (Disjoint Set) [Data Structure - Non-Linear]
-
-Shortest Path (Dijkstra / Bellman-Ford / Floyd-Warshall) [Algorithm]
-
-Minimum Spanning Tree (Kruskal's / Prim's) [Algorithm]
-
-Phase 7: Optimization (The Hardest Part)
-Greedy [Pattern]
-
-Advanced String Matching (KMP / Rabin-Karp) [Algorithm]
-
-Dynamic Programming [Pattern]
-
------------------------------------------------------------
-
-# Old version
-
-==> Data Structures
-=> Linear
-. Array
-. Strings
-. Linked List
-. Stack
-. Queue
-. Deque
-. Hash Table / Hash Map
-
-=> Non-Linear
-. Trees
-. Binary Search Tree (BST)
-. Heaps / Priority Queue
-. Segment Tree / Fenwick Tree (BIT)
-. Graphs
-. Tries
-. Union Find (Disjoint Set)
-
-==> Algorithms
-. Linear Search
-. Basic Sorting (Bubble, Selection, Insertion)
-. Merge Sort / Quick Sort
-. Cyclic Sort
-. Binary Search
-. Modified Binary Search
-. Bit Manipulation
-. Tree Traversals
-. Graph Traversals
-. Topological Sort
-. Shortest Path (Dijkstra / Bellman-Ford / Floyd-Warshall)
-. Minimum Spanning Tree (Kruskal's / Prim's)
-
-==> Patterns
-. Two Pointers
-. Fast & Slow Pointers
-. Sliding Window
-. Prefix Sum
-. Intervals
-. Cyclic Sort ← borderline pattern/algorithm, fits both
-. Matrix Traversal
-. Monotonic Stack/Queue
-. Divide & Conquer
-. Greedy
-. Recursion
-. Backtracking
-. Top K Elements (Heap)
-. K-way Merge
-. Dynamic Programming
-
-================================================
-
-====> order of learning
-=> Phase 1: Basic Linear Structures & Their Patterns
-. Time & Space Complexity (Big-O)
-. array
-. strings
-. Recursion (pattern) [base case, recursive case, call stack visualization]
-. searching (Algorithm) [Linear Search]
-. Basic Sorting (Bubble, Selection, Insertion)
-. two pointers (pattern)
-. binary search (algorithm)
-. Modified Binary Search
-. sliding window (pattern)
-. Cyclic Sort
-. prefix sum (pattern) [(1D and 2D)]
-. Intervals (Pattern)
-. Matrix Traversal (Pattern) [indexing, 2D prefix sum]
-
-=> Phase 2: The Power of Lookup (Hashing)
-. hash table /hash map
-. Greedy (Pattern)
-
-=> Phase 3: Pointers & Recursion
-. linked list
-. Recursion (pattern) [multiple recursive calls, memoization prep, linked list recursion]
-. sorting (Merge sort, Quick sort)
-. Divide and Conquer (Pattern)
-. stack
-. queue
-. Deque (Double-ended Queue)
-. Monotonic Stack/Queue (pattern)
-. fast and slow pointers (pattern)
-
-=> Phase 4: Non-Linear Structures (Hierarchical)
-. Trees and properties (height, depth, diameter)
-. binary trees
-. Tree Traversals (Algorithm) [(preorder, inorder, postorder, level-order)]
-. Binary Search Tree (BST)
-. Heaps / Priority Queue
-. Segment Tree / Fenwick Tree (BIT)
-. Top K Elements (Pattern)
-. K-way Merge
-
-=> Phase 5: Advanced Search & Backtracking
-. Backtracking (Pattern)
-. Tries
-
-=> Phase 6: Connectivity (Graphs)
-. Graphs and Graph representations (Adjacency List / Matrix)
-. Matrix Traversal (Pattern) [(DFS/BFS on grids)]
-. Graph Traversals (Algorithm)
-. Topological Sort
-. Union Find (Disjoint Set)
-. Shortest Path (Algorithm) (Dijkstra / Bellman-Ford / Floyd-Warshall)
-. Minimum Spanning Tree (Kruskal's / Prim's)
-
-=> Phase 7: Optimization (The Hardest Part)
-. Bit Manipulation (algorithm)
-. Dynamic Programming  (pattern) [Recursion → Memoization. Tabulation. Space Optimization]
+| Phase | Focus                          | Topics (in Recommended Study Order)                                                                                                                                                                                                  |
+| :---: | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **1** | **Primitives & State**         | Time & Space Complexity (`Big-O`) → Array → Strings → Hash Table / Hash Map → Math & Number Theory (GCD, Primes, Modulo) → Bit Manipulation → Prefix Sum (1D & 2D) → Linear Search → Basic Sorting (Bubble, Selection, Insertion)    |
+| **2** | **Iterative Linear Patterns**  | Two Pointers → Fast & Slow Pointers → Sliding Window → Intervals → Sweep Line → Cyclic Sort → Matrix Traversal (indexing, 2D prefix sum)                                                                                             |
+| **3** | **Divide, Recursion & Search** | Recursion (base case, call stack, multiple calls) → Binary Search → Modified Binary Search → Divide & Conquer → Merge Sort / Quick Sort                                                                                              |
+| **4** | **State Tracking (Linear DS)** | Linked List → Stack → Queue → Deque → Monotonic Stack / Queue → Design Data Structures (LRU/LFU Cache, Rate Limiter)                                                                                                                 |
+| **5** | **Hierarchical Structures**    | Trees (height, depth, diameter) → Tree Traversals (Pre/In/Post/Level-order) → Lowest Common Ancestor (LCA) → BST → Heaps / Priority Queue → Top K Elements → K-Way Merge → Tries → Segment Tree / Fenwick Tree (BIT)                 |
+| **6** | **State Space & Graphs**       | Backtracking → Graphs (Adjacency List / Matrix) → Matrix Traversal (DFS/BFS on grids) → Graph Traversals → Topological Sort → Union Find (DSU) → Shortest Path (Dijkstra / Bellman-Ford / Floyd-Warshall) → MST (Kruskal's / Prim's) |
+| **7** | **Optimization (Hardest)**     | Greedy → Advanced String Matching (KMP / Rabin-Karp) → Dynamic Programming (Recursion → Memoization → Tabulation → Space Optimization)                                                                                               |
