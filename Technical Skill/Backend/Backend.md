@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # Backend Development
+
+**Extends:** [Nodejs+Express](./Nodejs+Express.md) · [Backend System Design](../Backend%20System%20Design/Backend%20System%20Design.md) · **Used with:** [Production System Design](../Production%20System%20Design/Production%20System%20Design.md) · [Timeless Scenarios](./Scenarios.md)
 
 [Node JS + Express JS](./Nodejs+Express.md)
 
@@ -122,3 +126,12 @@
 | **GraphQL Federation** | Compose a unified GraphQL schema from multiple independent services. Each service owns its part of the schema — no central monolith                                                                  | Apollo Federation v2, Hive (open-source), The Guild tools                                                                                  | Subgraph schema (service-owned types), `@key` directive for entity references across services, Apollo Router / Gateway as composition layer, schema checks in CI to prevent breaking changes                                             | ✅ Independent team ownership of schema sections, single graph for frontend ❌ Operational complexity: Router + multiple subgraph services. Schema changes require coordination. Entity resolution adds network hops. Over-engineering for small teams       | [Apollo Federation docs](https://www.apollographql.com/docs/federation)                                     |
 | **Monorepo**           | Single repository containing multiple apps and shared packages. Avoids code duplication (shared types, utilities, UI components) and enables atomic cross-package changes                            | Turborepo *(recommended)*, Nx, `pnpm` workspaces                                                                                           | `apps/api`, `apps/web`, `packages/types` (shared Zod schemas/TypeScript types), `packages/db` (Prisma client), Turborepo pipeline caching, Remote Cache for CI speed                                                                     | ✅ Share types between frontend and backend (zero API drift), single PR for cross-service changes ❌ Build tooling complexity grows; repo size; requires proper Turborepo `turbo.json` pipeline config                                                       | [Turborepo docs](https://turbo.build/repo)                                                                  |
 | **Observability**      | Production visibility: know what your system is doing and why it's slow or broken. Three pillars: Logs, Metrics, Traces                                                                              | **Logs:** Winston, Pino (structured JSON logs). **Metrics:** Prometheus + Grafana, Datadog. **Traces:** OpenTelemetry, Jaeger, Datadog APM | Structured logging (`{ level, message, requestId, userId, duration }`), correlation ID per request (trace across services), health check endpoint (`GET /health` returns DB + Redis connectivity), distributed tracing for microservices | ❌ `console.log` in production = unstructured, unqueryable noise. Logging PII = compliance violation. No request ID = impossible to correlate logs from the same request across services                                                                    | [Pino docs](https://getpino.io/), [OpenTelemetry Node.js](https://opentelemetry.io/docs/instrumentation/js) |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** Walk a single HTTP request end-to-end: **DNS/TLS → Load Balancer → Auth/Validation → Business Logic → DB/Cache → Structured Response**.
+2. ⚙️ **Implementation:** When should you use **SQL (PostgreSQL) vs NoSQL**, and **sync HTTP vs async queue (BullMQ/SQS)**?
+3. ⚖️ **Tradeoffs:** Compare **JWT (stateless) vs Session Cookie (stateful)** for instant revocation, horizontal scaling, and XSS/CSRF exposure.
+4. 📊 **Observability:** Which 3 pillars (**Logs, Metrics, Traces**) + correlation ID let you pinpoint a slow endpoint across services?
+5. 🚨 **Debugging:** API P99 latency spikes 10× right after deploy while CPU stays low — how do you isolate DB locks, pool exhaustion, or downstream timeouts?

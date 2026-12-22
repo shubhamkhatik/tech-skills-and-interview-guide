@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # LLMsOps (LLM Operations & Lifecycle)
+
+**Hub:** [AI Engineering](../AI%20Engineering.md) · **Depends on:** [AI Backend Engineering](../AI%20Backend%20Engineering/AI%20Backend%20Engineering.md) · **Extends:** [LLM Evals & Benchmarks](./LLM%20Evals%20%26%20Benchmarks.md) · [Observability & Guardrails](./Observability%20%26%20Guardrails.md)
 
 > **Mental Model:** LLMsOps (or LLMOps) covers the operational practices, tooling, and lifecycle management for production AI applications. It ensures applications are: (1) **Reliable & Grounded** (rigorous evaluations), (2) **Observable & Auditable** (end-to-end tracing), and (3) **Safe & Cost-Effective** (guardrails and quota governance).
 

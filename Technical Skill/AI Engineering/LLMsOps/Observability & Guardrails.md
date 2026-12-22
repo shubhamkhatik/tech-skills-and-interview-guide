@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # Observability & Guardrails
+
+**Depends on:** [LLMsOps](./LLMsOps.md) · **Used with:** [LLM Serving & Gateways](../AI%20Backend%20Engineering/LLM%20Serving%20%26%20Gateways.md) · [AI Scenarios](../AI%20System%20Design/Scenarios.md)
 
 > **Mental Model:** Deploying an LLM application to production without observability is flying blind. LLMs are black boxes that incur variable costs, non-deterministic latency, and security risks. Production LLMOps requires: (1) **Distributed Tracing** (tracking every prompt, tool call, and token), (2) **Safety Guardrails** (intercepting attacks before/after generation), and (3) **Cost & Drift Governance**.
 
@@ -29,3 +33,12 @@
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | **User Feedback Loops (RLHF/DPO Data)** | Capturing explicit user ratings (👍 / 👎, copy-to-clipboard, retry clicks) and correlating them directly with the corresponding trace ID | `Langfuse Feedback API`, `Arize Phoenix` | Pass `trace_id` to client, log feedback events (`score: 1.0` or `0.0`), filter traces by low ratings for engineering inspection | ✅ Direct signal on real-world application quality; builds curated datasets for future fine-tuning or few-shot prompts ❌ Passive feedback is noisy (users only click thumbs-down when frustrated); low overall feedback engagement | [Langfuse User Feedback](https://langfuse.com/docs/scores/user-feedback) |
 | **Semantic Drift & Distribution Shift** | Monitoring whether production user queries are drifting away from the original training or benchmark distribution over time            | `Arize AI`, `Evidently AI`               | Track embedding drift across rolling 7-day windows using Wasserstein distance or Maximum Mean Discrepancy (MMD)                 | ✅ Detects emerging user topics, broken integrations, or new attack vectors before users complain ❌ High compute overhead to continuously calculate drift metrics over high-dimensional vector spaces                              | [Evidently AI Docs](https://docs.evidentlyai.com/)                       |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** What separates **traditional APM tracing** from **LLM tracing** (spans, prompt/completion tokens, retrieval chunks, tool calls)?
+2. ⚙️ **Implementation:** How do **input/output guardrails + PII scrubbing** stop prompt injections and sensitive data leaks before hitting logs or LLMs?
+3. ⚖️ **Tradeoffs:** Where do strict guardrails create **false-positive refusals** and hurt UX — and how do you tune thresholds?
+4. 📊 **Monitoring:** Which rolling signals catch **semantic drift** or silent model behavior changes before users report bugs?
+5. 🚨 **Debugging:** Users report an indirect prompt injection triggered a tool call — how do you replay the exact **trace span** to isolate and patch it?

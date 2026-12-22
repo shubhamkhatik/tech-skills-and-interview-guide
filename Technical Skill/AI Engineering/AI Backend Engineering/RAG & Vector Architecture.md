@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # RAG & Vector Architecture
+
+**Depends on:** [Core AI](../Core%20AI/AI%20Engineering%20Concept.md) · **Used with:** [Agentic AI](./Agentic%20AI%20%26%20Orchestration.md) · [LLM Evals & Benchmarks](../LLMsOps/LLM%20Evals%20%26%20Benchmarks.md) · [AI Scenarios](../AI%20System%20Design/Scenarios.md)
 
 > **Mental Model:** Retrieval-Augmented Generation (RAG) grounds non-deterministic LLMs on deterministic private data. The pipeline consists of: (1) **Ingestion & Chunking**, (2) **Embedding Generation**, (3) **Hybrid Indexing (Vector + Lexical)**, (4) **Multi-Stage Retrieval & Reranking**, and (5) **Context Assembly**.
 
@@ -60,3 +64,12 @@
 | ------------- | ---------------------------- | ----------------- | -------------- | ----------------------- | --------- |
 | **Grounding & Inline Citations** | Constrains the LLM to answer *only* from retrieved source chunks and attach verifiable references (`[1]`, doc IDs) to every claim. Turns "trust me" AI text into auditable answers users can click and verify | `Anthropic Citations API`, `OpenAI File Search / Structured Outputs`, `LlamaIndex`, `LangChain` | Chunk-ID tagging (`<doc id="1">`), strict system prompts (*"say I don't know if missing"*), post-generation claim-to-source verification (`NLI` / LLM-as-a-judge) | ✅ Dramatically reduces hallucinations; builds user trust in legal, medical, and enterprise apps ❌ Citation drift (model cites a real chunk that doesn't actually support the claim); extra output tokens increase latency | [Anthropic Citations](https://docs.anthropic.com/en/docs/build-with-claude/citations), [OpenAI Retrieval & Grounding](https://platform.openai.com/docs/guides/retrieval) |
 | **RAG vs. Fine-Tuning (vs. Long Context)** | **RAG** injects dynamic, private facts at query time (like giving the model an open-book exam). **Fine-tuning** updates model weights to teach *behavior, tone, or domain format* (like studying for a closed-book exam) | `OpenAI Fine-Tuning`, `LoRA / QLoRA`, `Hugging Face PEFT`, `Axolotl`, `LangChain` / `LlamaIndex` | Use **RAG** for fast-changing facts, permissions, and citations; use **Fine-Tuning** for consistent style, specialized jargon, or tool-use reliability; combine both (**RAFT**) for peak accuracy | ✅ RAG gives instant data freshness, zero training cost, and per-user ACLs; Fine-tuning cuts prompt tokens and nails output style ❌ Fine-tuning cannot reliably store mutable facts or enforce per-user permissions; RAG adds retrieval latency and fails if chunks are missed | [OpenAI Fine-Tuning vs RAG](https://platform.openai.com/docs/guides/optimizing-llm-accuracy), [Microsoft RAFT Paper](https://arxiv.org/abs/2403.10131) |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** When should you choose **RAG vs Fine-Tuning (LoRA/SFT) vs Long-Context Prompting**?
+2. ⚙️ **Implementation:** How do you enforce **grounded generation with inline citations** (`<doc id="...">`, structured schemas, or native Citations APIs)?
+3. ⚖️ **Tradeoffs:** Why do **Hybrid Search (BM25 + Dense + RRF)** and **two-stage Reranking** beat pure vector search on exact IDs and negation?
+4. 📊 **Observability:** How do you measure **Context Recall, Faithfulness (Groundedness), Citation Precision**, and **Answer Relevance** in CI?
+5. 🚨 **Debugging:** Your RAG bot hallucinates confident answers with valid-looking citations even when docs lack the answer — how do you debug retrieval thresholds, refusal prompts, and **citation drift**?

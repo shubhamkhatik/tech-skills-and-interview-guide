@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # Next JS
+
+**Depends on:** [React JS](./React%20JS.md) · **Extends:** [UI System Design in Next JS](./UI%20System%20Design%20in%20Next%20JS.md) · **Used with:** [Timeless Scenarios](./Scenarios.md)
 
 [UI System Design in Next JS](./UI%20System%20Design%20in%20Next%20JS.md)
 
@@ -136,3 +140,12 @@
 | Custom Server *(avoid unless necessary)* | Replace Next.js's built-in server with Express/Fastify. **Disables most Next.js optimizations** — avoid unless you need very specific server behavior | Express, Fastify                                                                         | Loses automatic static optimization, ISR, edge features. Use Route Handlers + Middleware instead — they cover 95% of custom server use cases                       | [Next.js – Custom Server](https://nextjs.org/docs/pages/building-your-application/configuring/custom-server)  |
 | Monorepo Setup                           | Share code (UI components, types, utils) across multiple Next.js apps                                                                                 | Turborepo *(recommended)*, Nx                                                            | `packages/ui` shared component library, workspace-aware builds, remote caching with Turborepo Cloud                                                                | [Turborepo docs](https://turbo.build/repo)                                                                    |
 | Environment Variables                    | Manage secrets and config per environment. Next.js has a specific loading order                                                                       | `.env.local`, `.env.production`, `.env`                                                  | `NEXT_PUBLIC_` prefix exposes to browser — never put secrets here. Server-only vars stay private. `process.env` access in Server Components is safe                | [Next.js – Env Vars](https://nextjs.org/docs/app/building-your-application/configuring/environment-variables) |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** For any new page in App Router, how do you decide **Static (SSG) vs ISR vs Dynamic (SSR) vs Streaming**?
+2. ⚙️ **Implementation:** How do you keep Server Components lean while pushing `'use client'` boundaries down to interactive leaves?
+3. ⚖️ **Tradeoffs:** Where do Next.js **Middleware** and **Route Handlers** shine vs hitting Edge runtime limits?
+4. 📊 **Observability:** How do you verify whether a route is accidentally opting out of static caching (`cookies()`, `headers()`, `no-store`)?
+5. 🚨 **Debugging:** Users report **hydration mismatch** or stale cached data after a mutation — how do you diagnose Server/Client diffs and `revalidatePath`/`revalidateTag`?

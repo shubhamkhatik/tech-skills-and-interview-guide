@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # AI Backend Engineering
+
+**Hub:** [AI Engineering](../AI%20Engineering.md) · **Depends on:** [Core AI](../Core%20AI/AI%20Engineering%20Concept.md) · **Used with:** [AI System Design](../AI%20System%20Design/AI%20System%20Design.md) · [LLMsOps](../LLMsOps/LLMsOps.md)
 
 > **Mental Model:** AI Backend Engineering is the runtime systems layer connecting foundation models, data stores, external APIs, and client applications. It is structured into three dedicated core pillars:
 

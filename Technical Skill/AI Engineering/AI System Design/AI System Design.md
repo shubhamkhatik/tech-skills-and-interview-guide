@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # AI System Design
+
+**Hub:** [AI Engineering](../AI%20Engineering.md) · **Depends on:** [AI Backend Engineering](../AI%20Backend%20Engineering/AI%20Backend%20Engineering.md) · **Used with:** [LLMsOps](../LLMsOps/LLMsOps.md) · [AI Scenarios](./Scenarios.md)
 
 ## AI/LLM Discoverability (GEO/AEO)
 
@@ -24,3 +28,12 @@
 | :---------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Production Scale RAG (10M Docs)** | Multi-tier architecture decoupling raw document blobs, relational metadata, and vector index for 200+ QPS read-heavy workloads | S3, PostgreSQL, Qdrant (HNSW), Elasticsearch, Redis | Dual-path: Ingestion via S3 + sentence-chunking (32-token overlap); Query via Redis semantic cache -> parallel Qdrant/ES scatter -> RRF -> Cross-encoder | ✅ P50 < 1.5s, P99 < 5s at 10M doc scale; ACID metadata consistency in Postgres ❌ High RAM footprint for HNSW graph (~1.5x vector size; requires Product Quantization)   |
 | **Zero-Hallucination Guardrails**   | Multi-gate defense ensuring system never asserts claims unsupported by retrieved context                                       | NLI Cross-Encoder, `temperature=0`, Refusal tokens  | Gate 1: Retrieval confidence score check (>0.4); Gate 2: Prompt refusal prompt; Gate 3: Extract atomic claims and verify NLI entailment against passages | ✅ Guaranteed factual grounding; eliminates hallucinated claims in enterprise apps ❌ Increases P99 latency via post-generation NLI verification; false-positive refusals |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** How do you design **accuracy vs latency vs cost** budgets across retrieval, reasoning, and verification gates?
+2. ⚙️ **Implementation:** How do **3-gate hallucination guards** (retrieval score → refusal prompt → NLI entailment) catch bad claims before reaching users?
+3. ⚖️ **Tradeoffs:** Where do **semantic caching** and **model routing** cut cost by 50–80% vs risking false-positive cache hits?
+4. 📊 **Observability:** Which end-to-end metrics tie business outcomes to AI quality (**refusal rate, groundedness, P95 latency, cost/resolved ticket**)?
+5. 🚨 **Debugging:** Production accuracy drops right after a prompt tweak or model upgrade — how do you isolate **retrieval vs prompt vs verifier** drift?

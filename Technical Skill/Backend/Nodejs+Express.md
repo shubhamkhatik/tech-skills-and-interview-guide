@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # Node.js + Express.js
+
+**Depends on:** [Backend.md](./Backend.md) · **Used with:** [Timeless Scenarios](./Scenarios.md)
 
 
 
@@ -148,3 +152,12 @@ src/
 | **Session in RAM**       | `express-session` with default `MemoryStore`                                       | `connect-redis` + Redis store for multi-instance                           |
 | **Missing 404 handler**  | Unmatched routes hang or return default Express HTML                               | `app.use('*', (req, res) => res.status(404).json({ error: 'Not Found' }))` |
 | **No graceful shutdown** | `process.exit(0)` immediately on SIGTERM                                           | `server.close()` + drain connections + close DB + then exit                |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** How does the **Node.js Event Loop** handle thousands of concurrent I/O requests on a single JS thread — and what *breaks* that model?
+2. ⚙️ **Implementation:** How do you order Express middleware safely (**request ID → logging → security headers → body parser → auth → routes → 404 → global error handler**)?
+3. ⚖️ **Tradeoffs:** When is Express fine vs switching to **Fastify** / **Hono** or offloading work to `worker_threads` / a queue?
+4. 📊 **Monitoring:** How do you detect **event-loop lag** and growing RSS memory before a Node container gets OOM-killed?
+5. 🚨 **Debugging:** Unhandled promise rejections crash your service or zero-downtime deploys drop in-flight POST requests — what exact handlers are missing?

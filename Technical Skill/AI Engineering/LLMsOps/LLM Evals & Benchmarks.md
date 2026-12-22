@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # LLM Evals & Benchmarks
+
+**Depends on:** [LLMsOps](./LLMsOps.md) · **Used with:** [RAG & Vector Architecture](../AI%20Backend%20Engineering/RAG%20%26%20Vector%20Architecture.md) · [AI Scenarios](../AI%20System%20Design/Scenarios.md)
 
 > **Mental Model:** In traditional software, unit tests assert deterministic outputs (`assert result == 42`). In AI engineering, LLMs are non-deterministic, so evaluation must be probabilistic and multi-dimensional. LLM Evals measure: (1) **Grounding & Faithfulness**, (2) **Answer Quality & Relevance**, and (3) **Regression Detection across prompt/model updates**.
 
@@ -30,3 +34,12 @@
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | **Synthetic Test Data Generation**       | Using an LLM to generate diverse question-context-answer triples automatically from your private document corpus         | `Ragas` (`TestsetGenerator`), `Giskard`     | Parse documents into nodes, generate reasoning/multi-hop/conditional question types, validate question quality                             | ✅ Generates 200+ evaluation cases in minutes without weeks of manual human data curation ❌ Synthetic test questions can feel artificial or miss idiosyncratic edge cases real users ask in production | [Ragas Synthetic Testset](https://docs.ragas.io/en/latest/getstarted/testset_generation.html) |
 | **Automated Prompt Regression in CI/CD** | Running automated evaluation test suites on every pull request that modifies prompts, retrieval logic, or model versions | `Promptfoo`, `DeepEval` CLI, GitHub Actions | Run CLI test in CI runner (`promptfoo eval`), assert minimum metric thresholds (e.g. `faithfulness >= 0.85`), block PR merge on regression | ✅ Catches silent prompt degradations and breaking model API updates before shipping to users ❌ Evals take several minutes in CI; requires careful budget management for judge LLM API keys            | [Promptfoo CI/CD Guide](https://www.promptfoo.dev/docs/integrations/github-action/)           |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** Why are **golden eval sets + LLM-as-a-judge** needed instead of "looks good to me" vibe checks?
+2. ⚙️ **Implementation:** How do you wire **Promptfoo / DeepEval** into CI to block prompt or model regressions automatically?
+3. ⚖️ **Tradeoffs:** Where does **LLM-as-a-judge** suffer bias (verbosity, position, self-preference), and how do you calibrate against human labels?
+4. 📊 **Monitoring:** Which metrics distinguish a **retriever failure** (`Context Recall`) from a **generator failure** (`Faithfulness`)?
+5. 🚨 **Debugging:** Your eval pass rate is 95% in CI but users complain in prod — what **distribution mismatch or missing edge cases** explain the gap?

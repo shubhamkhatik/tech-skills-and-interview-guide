@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # LLM Serving & Gateways
+
+**Depends on:** [AI Backend Engineering](./AI%20Backend%20Engineering.md) · **Used with:** [Observability & Guardrails](../LLMsOps/Observability%20%26%20Guardrails.md) · [AI Scenarios](../AI%20System%20Design/Scenarios.md)
 
 > **Mental Model:** Production AI backends require an abstraction layer between application code and raw LLM providers. This layer handles: (1) **Model Serving** (high-throughput GPU inference engines), (2) **Unified Gateway Routing** (standardizing 100+ provider APIs into one format), (3) **Semantic Caching** (eliminating redundant inference costs), and (4) **Resilience & Governance** (fallbacks, rate limiting, and cost controls).
 
@@ -32,3 +36,12 @@
 
 | **Provider Prompt Caching**             | Reusing key-value attention states for static, long prompt prefixes (e.g. large system prompts, codebases, or reference docs) directly on provider GPUs                       | Anthropic Prompt Caching, OpenAI Prompt Caching                 | Structure prompts with static prefixes first (`cache_control: {"type": "ephemeral"}`), minimum token threshold (1024 tokens) | ✅ Up to 90% cheaper input tokens and 80% faster Time to First Token (TTFT) on long prompts ❌ Cached prefix is invalidated on any upstream character change; ephemeral cache expires after 5 minutes of inactivity | [Anthropic Prompt Caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching), [OpenAI Prompt Caching](https://platform.openai.com/docs/guides/prompt-caching) |
 | **Token-Bucket Rate Limiting & Quotas** | Controlling request velocity and token consumption per user, team, or API key to prevent provider quota exhaustion and runaway costs                                          | `LiteLLM Proxy`, `Redis` (`token-bucket`), `@upstash/ratelimit` | TPM (Tokens Per Minute) and RPM (Requests Per Minute) tracking, HTTP 429 backoff headers, user-tier quotas                   | ✅ Protects infrastructure from noisy neighbors; prevents sudden budget spikes ❌ Users get blocked during legitimate traffic bursts unless burst allowances are tuned                                              | [LiteLLM Rate Limiting](https://docs.litellm.ai/docs/proxy/users)                                                                                                                |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** What separates **TTFT (prefill)** from **TPOT (decode)**, and why does **KV cache** pressure limit concurrent users?
+2. ⚙️ **Implementation:** How do **continuous batching**, **prompt caching**, and **provider fallbacks** work behind an LLM gateway (e.g., LiteLLM / Portkey)?
+3. ⚖️ **Tradeoffs:** **API provider vs self-hosted vLLM** — at what traffic/privacy threshold does self-hosting actually break even?
+4. 📊 **Monitoring:** Which serving metrics warn you before timeouts (**TTFT P95, tokens/sec, TPM/RPM headroom, 429 rate, cost/req**)?
+5. 🚨 **Debugging:** Users suddenly hit `429` errors during normal traffic — how do you audit **token-bucket quotas, retries, and runaway prompts**?

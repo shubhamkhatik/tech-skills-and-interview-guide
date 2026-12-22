@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # https://roadmap.sh/system-design
+
+**Depends on:** [Backend System Design](./Backend%20System%20Design.md) · **Used with:** [system-design-for-beginners](./system-design-for-beginners.md) · [Backend Scenarios](../Backend/Scenarios.md)
 
 
 
@@ -129,3 +133,12 @@
 | **CQRS (Command Query Responsibility Segregation)** | Separate the read model from the write model. Writes (Commands) go to a normalized write DB. Reads (Queries) go to a denormalized read DB optimized for specific queries. Updates propagate from write DB to read DB via events     | Kafka (sync between write and read model), separate PostgreSQL for writes + Elasticsearch for reads, MongoDB for complex read queries | Write side: ACID, normalized, optimized for consistency. Read side: denormalized, pre-aggregated, optimized for query patterns. Event sourcing: store events as the source of truth (derive state by replaying events) | ❌ CQRS adds significant complexity — only adopt when read and write scale requirements genuinely differ. Read model is eventually consistent — visible delay between write and read. Event sourcing makes simple queries require replaying events     | [Martin Fowler — CQRS](https://martinfowler.com/bliki/CQRS.html)                             |
 | **Anti-Corruption Layer**                           | When integrating with a legacy system or third-party API with a different data model, the ACL translates between the two models. Prevents legacy concepts from leaking into your clean domain model                                 | Adapter/Translator pattern, custom mapping layer                                                                                      | Define your own domain model independently, translate at the boundary (incoming + outgoing), never expose legacy field names in your domain                                                                            | ❌ Without ACL, legacy model concepts (e.g., `CustomerId` as `integer` in legacy vs `uuid` in new system) leak into your codebase and you can never get rid of them                                                                                    | —                                                                                            |
 | **Queue-Based Load Leveling**                       | Absorb traffic bursts with a queue. Instead of processing spikes synchronously (which overwhelms downstream services), queue the work and process at a steady rate                                                                  | BullMQ, SQS, RabbitMQ                                                                                                                 | Request → Queue → Worker (processes at controlled rate). Queue depth is a metric — alert when it grows beyond expected. Auto-scale workers based on queue depth                                                        | ❌ Queue adds latency — not suitable for real-time responses. Queue depth growing indefinitely = workers too slow (scale out workers). No visibility into queue = silent failures                                                                      | —                                                                                            |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** Given a new system requirement, how do you spot whether the bottleneck is **CPU, memory, disk I/O, DB locks, or network** first?
+2. ⚙️ **Implementation:** How does **Queue-Based Load Leveling** + **Dead Letter Queue (DLQ)** protect downstream APIs during 10× traffic spikes?
+3. ⚖️ **Tradeoffs:** When does an **Anti-Corruption Layer (ACL)** pay off vs adding unnecessary boilerplate?
+4. 📊 **Observability:** Which queue & cache metrics (**queue depth, consumer lag, hit ratio, eviction rate**) warn you *before* users feel an outage?
+5. 🚨 **Debugging:** Queue depth keeps climbing even though workers look healthy — what 3 root causes do you check first?

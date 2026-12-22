@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # Production System Design
+
+**Depends on:** [Backend System Design](../Backend%20System%20Design/Backend%20System%20Design.md) · **Used with:** [DevOps for Developer](../DevOps%20for%20Developers/DevOps%20for%20Developer.md) · [Backend Scenarios](../Backend/Scenarios.md)
 
 All production system design concepts fall into 4 buckets:
 
@@ -139,3 +143,12 @@ All production system design concepts fall into 4 buckets:
 | --------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | **Auto-scaling Limits**     | Infinite scaling during an attack results in a $40k AWS bill (EDoS). | Set hard maximum limits on AWS Auto Scaling Groups.                       | The system will degrade and drop traffic when the hard limit is reached. |
 | **Data Lifecycle Policies** | Paying premium S3 prices for millions of old, unused user avatars.   | Configure S3 to automatically move files >30 days old to Glacier storage. | Retrieving data from Glacier takes hours; breaks instant UI access.      |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** How do the 4 production buckets (**scaling, reliability, security, cost**) trade off against each other during a real launch?
+2. ⚙️ **Implementation:** How do **Auto-scaling hard caps**, **Rate Limiting**, and **S3 lifecycle tiers** protect you from runaway cloud bills (EDoS)?
+3. ⚖️ **Tradeoffs:** When does hitting a hard auto-scaling cap (graceful degradation) beat infinite scaling?
+4. 📊 **Observability:** Which **SLIs / SLOs** and error budgets tell you when to freeze feature releases and fix reliability?
+5. 🚨 **Debugging:** Cloud spend suddenly jumps 5× overnight — what 4 culprits do you check first (bot loops, egress, unindexed DB reads, forgotten GPU/dev nodes)?

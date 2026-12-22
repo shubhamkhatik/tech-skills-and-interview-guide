@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # Frontend System Design
+
+**Depends on:** [Frontend.md](../Frontend/Frontend.md) · **Used with:** [UI System Design in Next JS](../Frontend/UI%20System%20Design%20in%20Next%20JS.md) · [Timeless Scenarios](../Frontend/Scenarios.md)
 
 > **Reference repo:** [namastedev/namaste-frontend-system-design](https://github.com/namastedev/namaste-frontend-system-design)  
 > 🎯 **Interview Practice:** Test your frontend architecture & networking knowledge with real interview questions in [Interview-Inspire: Frontend Practice Bank](https://github.com/shubhamkhatik/Interview-Inspire/blob/main/software-engineering/frontend/frontend.md)
@@ -128,3 +132,12 @@
 | **Backend-Driven UI (BDUI)**  | Server sends UI configuration (JSON) and client renders it dynamically. UI changes without app deploy           | JSON schema describing components + props, `react-jsonschema-form`, headless CMS, custom renderer                                                                                                            | ❌ Hard to maintain type safety (JSON is untyped); complex conditional rendering logic becomes unreadable JSON; limited to predefined component palette; debugging is harder (can't trace to source code line)                                                          | A/B test variants, CMS-managed pages, form builders, feature-flag controlled layouts |
 | **Realtime Collaborative UI** | Multiple users editing the same document simultaneously with conflict resolution                                | Operational Transforms (OT) or CRDTs (`yjs`, `automerge`), WebSocket for transport, presence indicators                                                                                                      | ❌ Last-write-wins = data loss in concurrent edits; CRDTs solve conflicts but add payload overhead; showing presence (who's viewing/editing) requires server-side state per session                                                                                     | Google Docs, Figma, Notion, code collaboration (VS Code Live Share)                  |
 | **YouTube-style Chat**        | High-volume live chat with message streaming, moderation, and visual rendering at scale                         | WebSocket or SSE for delivery, client-side virtualization (`react-window`) for rendering, rate-limiting on message send, profanity filter + moderation queue                                                 | ❌ Rendering 1000 messages/min without virtualization = DOM collapse; no deduplication = duplicate messages on reconnect; no rate limiting = chat flood attack; mobile: soft keyboard pushes chat view up (CSS `env(keyboard-insets)`)                                  | YouTube Live, Twitch chat, Discord                                                   |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** Given a real-time feature (chat, notifications, live docs), how do you pick **Polling vs SSE vs WebSockets vs WebRTC**?
+2. ⚙️ **Implementation:** How do you keep a **10,000-row feed or live chat** smooth (virtualization, cursor pagination, optimistic updates, deduplication)?
+3. ⚖️ **Tradeoffs:** Compare **Last-Write-Wins vs OT vs CRDTs** for collaborative editing, and **IndexedDB vs Cache API vs Service Worker** for offline mode.
+4. 📊 **Observability:** What client-side telemetry matters most (Web Vitals RUM, error boundaries, WebSocket reconnect rate, API latency)?
+5. 🚨 **Debugging:** Users report lost offline edits or duplicate messages after flaky mobile reconnects — how do you audit idempotency keys, backoff+jitter, and sync queues?

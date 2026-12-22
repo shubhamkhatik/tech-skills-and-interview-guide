@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 120 -->
+
 # React JS
+
+**Depends on:** [Frontend.md](./Frontend.md) · **Extends:** [Next JS](./Next%20JS.md) · **Used with:** [Timeless Scenarios](./Scenarios.md)
 
 > 🎯 **Interview Practice:** Test your React 18 hooks, rendering cycle, state management, and modern component design in [Interview-Inspire: React Practice Bank](https://github.com/shubhamkhatik/Interview-Inspire/blob/main/software-engineering/frontend/frontend.md)
 
@@ -151,3 +155,12 @@
 | React DevTools      | Inspect component tree, props, state, and context at runtime. Profiler tab shows render performance                                          | React Developer Tools (browser extension)                                                 | Component tree inspection, props/state editing, Profiler flamechart, highlight re-renders                                      | [React DevTools](https://react.dev/learn/react-developer-tools)                      |
 | Code Quality        | Enforce consistent code style and catch errors before runtime                                                                                | ESLint (`eslint-plugin-react`, `eslint-plugin-react-hooks`), Prettier, Husky, lint-staged | `react-hooks/rules-of-hooks`, `react-hooks/exhaustive-deps` rules, pre-commit hooks to block bad code                          | [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks) |
 | TypeScript in React | Type-safe props, events, refs, hooks. Prefer explicit prop interfaces over `React.FC` (which has subtle issues with generics and `children`) | TypeScript, `@types/react`                                                                | `interface Props {}`, typed `useState<Type>`, typed event handlers (`React.ChangeEvent<HTMLInputElement>`), generic components | [react.dev – TypeScript](https://react.dev/learn/typescript)                         |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** What triggers a React re-render (state, parent render, context), and why doesn't a re-render always mutate the real DOM?
+2. ⚙️ **Implementation:** When do you reach for **TanStack Query** (server state) vs **Zustand/Context** (client UI state) vs local `useState`?
+3. ⚖️ **Tradeoffs:** When do `useMemo` / `useCallback` / `React.memo` *help* vs add needless overhead?
+4. 📊 **Monitoring:** How do you use **React DevTools Profiler** flamecharts to spot wasted renders in a slow list or form?
+5. 🚨 **Debugging:** Users see stale data or infinite API calls inside `useEffect` — how do you trace missing/unstable dependencies and race conditions (`AbortController`)?

@@ -81,7 +81,8 @@ python scripts/prettify_tables.py --all
 
 Per the **Zero-Destruction Guardrail**, AI agents do not delete existing files. When you're ready, you can manually delete (or move to an `archive` branch):
 
-- `Interview Inspire/` — retired static question bank (replaced by inline lifecycle questions + on-demand AI grilling).
+- `Technical Skill/TECHNICAL SKILL.md` — stale duplicate of `README.md` + `INDEX.md`.
+- `Interview Inspire/` — retired static question bank (replaced by inline lifecycle questions + `<domain>/Scenarios.md` + on-demand AI grilling).
 - `.github/workflows/process_issue.yml` — GitHub Issues auto-sort CI/CD (already paused to manual-only).
 - `scripts/process_questions.py` — legacy script used only by `process_issue.yml`.
 - `.agents/skills/curate-questions/` — legacy skill for `Interview Inspire/`.

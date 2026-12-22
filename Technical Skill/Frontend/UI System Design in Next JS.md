@@ -1,4 +1,8 @@
+<!-- last_audit: 2026-12-22 | ttl: 30 -->
+
 # UI System Design in Next JS
+
+**Depends on:** [Next JS](./Next%20JS.md) · **Used with:** [Frontend System Design](../Frontend%20System%20Design/Frontend%20System%20Design.md) · [Timeless Scenarios](./Scenarios.md)
 
 https://docs.google.com/document/d/1yCTJsQWdybf9-l-oXxV54MY83xkF64r6OSinkqlnJvk/edit?tab=t.0#heading=h.qoug6dmsv1z8
 
@@ -139,3 +143,12 @@ https://docs.google.com/document/d/1qiJNL7-ylU4Y12VXJ7OAU5FtnhyOdLSONjO396UXq2M/
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Accessibility (a11y)**        | 15-20% of users have some disability. Semantic HTML is the foundation — ARIA supplements when native semantics are insufficient, never replaces them | axe-core, `jest-axe`, Lighthouse a11y audit, NVDA/VoiceOver manual testing | ❌ Using `<div onClick>` instead of `<button>` = keyboard inaccessible; adding ARIA without understanding it often makes things worse; automated tools only catch ~30% of issues — manual keyboard + screen reader testing required | `<button>` not `<div onClick>`, `aria-live` for dynamic content, focus trap in modals, skip-nav link |
 | **Internationalization (i18n)** | Localize text, date/number formats, and layout direction (LTR/RTL). Design for text expansion (German is ~30% longer than English)                   | `next-intl`, `i18next`, native `Intl` API (dates/numbers/plurals)          | ❌ Hardcoded strings in components, text in images (can't translate), assuming LTR layout, formatting dates with `toLocaleDateString()` without locale param                                                                        | `app/[locale]/page.tsx`, `Intl.NumberFormat` for currency, `dir="rtl"` for Arabic/Hebrew             |
+
+---
+
+### Inline End-to-End Lifecycle Questions
+1. 🧠 **Mental Model:** How do you architect **rendering + caching + state layers** together for a multi-tenant Next.js dashboard (static shell + streaming dynamic islands)?
+2. ⚙️ **Implementation:** How do you prevent duplicate API waterfalls (parallel fetching, Suspense boundaries, request deduplication)?
+3. ⚖️ **Tradeoffs:** When do **Server Actions** simplify mutations vs needing explicit REST/tRPC endpoints with retries and rate limits?
+4. 📊 **Monitoring:** Which image/media & a11y checks belong in CI (`next/image` sizing, Lighthouse, `axe-core`, manual keyboard tabbing)?
+5. 🚨 **Debugging:** A high-traffic page drops under load or leaks one user's cached response to another — how do you audit cache keys, CDN headers, and `Vary`?
