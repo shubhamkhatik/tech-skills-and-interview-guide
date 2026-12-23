@@ -22,6 +22,10 @@ When commanded to **"Process inbox"**, parse all text below the separator line a
    - **UX-First Mixed Format:** Tables for comparisons/tradeoffs, bullets for mental models/steps, tiny Mermaid/code blocks for flows.
    - **Deduplicate via Enrichment Diff:** Update existing topics in-place (`+ Added`) instead of creating duplicate rows. Mark replaced tools `⚠️ Legacy → replaced by [New Topic](./path.md)`.
    - **Timeless Scenarios:** Place ≤5 recall questions inline below the topic (SDLC or natural end-to-end lifecycle). If rich timeless scenarios accumulate for a domain, route them to **one sibling `<domain>/Scenarios.md`** inside that same domain (never recreate `Interview Inspire/`).
+   - **Evergreen Question Filter (when raw interview questions are dropped):**
+     - ✅ **KEEP** (3–5 yr relevance: tradeoff, failure mode, architecture, runtime mechanic) → append 1 crisp answer-free line to `<domain>/Scenarios.md`.
+     - 🔄 **PROMOTE CONCEPT** (exposes a gap in your notes) → add/enrich the underlying concept inside `Technical Skill/`.
+     - ❌ **DROP** (trivia, syntax memorization, version-specific API flags, or duplicates) → skip completely.
    - **Dependency / Relation Links:** Add GitHub-safe relative `.md` links only when meaningful (`**Depends on:**`, `**Extends:**`, `**Used with:**` — never `[[wikilinks]]`).
    - **Mandatory Freshness + TTL Tag:** Add/update `<!-- last_audit: YYYY-MM-DD | ttl: 30|120|365 -->` at the top (`30` = volatile AI/frameworks/security, `120` = standard, `365` = evergreen DSA/CS).
    - **Gated Industry Radar:** Run a live web search for new standards/deprecations **only** if `ttl: 30`.
